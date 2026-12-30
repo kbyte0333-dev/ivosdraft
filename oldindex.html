@@ -1,55 +1,37 @@
 <!DOCTYPE html>
 <!--
-  ===========================================================================
-   InvictusOS website - EDITING GUIDE  (everything lives in this one file)
-  ===========================================================================
-   CHANGING TEXT      : scroll to the page content (search for  ======== HERO
-                        ========  or any other section banner). Text sits in
-                        plain tags like <h2>...</h2> and <p>...</p>. Edit the
-                        words between the tags; leave the tags alone.
-   CHANGING LINKS     : edit the  href="..."  in the same place.
-   CHANGING IMAGES    : edit  src="assets/..."  and the alt="..." description.
-   CHANGING COLOURS   : style block, part "1. COLOUR TOKENS" (R G B numbers).
-   CHANGING LOOKS     : style block, part "3. COMPONENTS". Every element has a
-                        short class such as  about-h2  or  hero-a1  and its
-                        look is written in ordinary CSS under that name.
-
-   LINKS TO CHECK (file names I guessed):
-     download.html  installation.html  faq.html  simple.html  privacy.html
-     terms.html  support.html  InvictusOS-Guide.pdf  + the 5 social links.
-     Tip: Ctrl+F for   .html"   and   https://   to jump to them.
-
-   SECURITY: scripts are locked by a hash in the Content-Security-Policy tag.
-   Text, link, image and CSS edits are fine. If you ever edit the script
-   block, open the page, look at the browser console: it prints the new
-   'sha256-...' value to paste into script-src.
-  ===========================================================================
+  InvictusOS website - EDITING GUIDE (everything lives in this one file)
+  TEXT    : edit the words between tags in the page content (search for a section banner such as ======== HERO ========).
+  LINKS   : edit the href="..." in the same place.
+  IMAGES  : edit src="assets/..." and the alt="..." description.
+  COLOURS / LOOKS : the shared stylesheet  style.css  (part 4 = this page; the header is part 3, shared by every page).
+  LINKS TO CHECK: download, installation, faq, features, privacy, terms, support + the 5 social links.
+  SECURITY: the script is locked by a hash in the Content-Security-Policy tag. If you edit the script block,
+  open the browser console to get the new 'sha256-...' value and paste it into script-src.
 -->
-<html lang="en" class="bg-indigo bg-page bg-fixed text-white">
+<html lang="en" class="p-home">
 <head>
-<!-- Basics -->
 <meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>InvictusOS – Lightweight, Fast, Reliable OS for Old Computers</title>
 <meta name="description" content="InvictusOS is a minimal, lightweight operating system that keeps old machines alive. Runs on 512 MB RAM, a 900 MHz processor and 5 GB of disk space, with no GPU required.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0a0a1c">
-<!-- Search engines & social sharing -->
 <link rel="canonical" href="https://webinvictusos.neocities.org/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="InvictusOS">
 <meta property="og:title" content="InvictusOS – Lightweight | Fast | Reliable">
 <meta property="og:description" content="A minimal operating system that keeps old machines alive.">
 <meta property="og:url" content="https://webinvictusos.neocities.org/">
-<meta property="og:image" content="/assets/desktop.png">
+<meta property="og:image" content="https://webinvictusos.neocities.org/assets/desktop.png">
 <meta property="og:image:alt" content="The InvictusOS desktop with a cloudy sky wallpaper, a top panel and an app dock">
 <meta name="twitter:card" content="summary_large_image">
-<!-- Security: only this page, Google Fonts and data: images are allowed -->
 <meta http-equiv="Content-Security-Policy" content="
     default-src 'none';
-    script-src 'sha256-fACaD+1F9yqurLPRn0W8jPP06sxYCgEobKadPry4Sqg=';
-    style-src 'unsafe-inline' https://fonts.googleapis.com;
-    font-src https://fonts.gstatic.com;
+    script-src 'sha256-HklAjeNk85oDtDkkg389jXa+40F0euyG+5AfWiV9YHo=' 'unsafe-inline';
+    style-src 'self' 'unsafe-inline';
+    font-src 'self';
     img-src 'self' data:;
     connect-src 'none';
     base-uri 'none';
@@ -57,1447 +39,383 @@
   ">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a1c'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='34' text-anchor='middle' fill='%231a5cff'%3Eiv%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;700&family=Sora:wght@500;700;800&display=swap">
-<!-- Structured data for search / AI engines -->
+<link rel="preload" href="assets/fonts/sora-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://webinvictusos.neocities.org/#website",
-      "url": "https://webinvictusos.neocities.org/",
-      "name": "InvictusOS",
-      "description": "A minimal operating system that keeps old machines alive.",
-      "inLanguage": "en",
-      "publisher": {
-        "@id": "https://webinvictusos.neocities.org/#org"
-      }
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://webinvictusos.neocities.org/#webpage",
-      "url": "https://webinvictusos.neocities.org/",
-      "name": "InvictusOS – Lightweight, Fast, Reliable",
-      "isPartOf": {
-        "@id": "https://webinvictusos.neocities.org/#website"
-      },
-      "about": {
-        "@id": "https://webinvictusos.neocities.org/#os"
-      },
-      "primaryImageOfPage": "/assets/desktop.png",
-      "inLanguage": "en"
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://webinvictusos.neocities.org/#org",
-      "name": "InvictusOS",
-      "url": "https://webinvictusos.neocities.org/",
-      "logo": "/assets/logo.svg",
-      "member": [
-        {
-          "@type": "Person",
-          "name": "Sayansut Mohapatra",
-          "jobTitle": "Lead of Software & Firmware Engineering"
-        },
-        {
-          "@type": "Person",
-          "name": "Shreyans Das",
-          "jobTitle": "Arts & Creative Commons creator"
-        },
-        {
-          "@type": "Person",
-          "name": "Aarush Maharana",
-          "jobTitle": "Firmware Engineer"
-        },
-        {
-          "@type": "Person",
-          "name": "Gaurav Mohapatra",
-          "jobTitle": "Head of Marketing"
-        },
-        {
-          "@type": "Person",
-          "name": "KM Karthikeyan",
-          "jobTitle": "Webmaster & Content QA (Part-time)"
-        }
-      ]
-    },
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://webinvictusos.neocities.org/#os",
-      "name": "InvictusOS",
-      "applicationCategory": "OperatingSystem",
-      "operatingSystem": "Linux 4.x based, 32-bit x86",
-      "description": "InvictusOS is a lightweight operating system designed to run on low-end and outdated laptops and desktops. It stays fast and responsive while keeping resource usage low.",
-      "image": "https://webinvictusos.neocities.org/assets/desktop.png",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "memoryRequirements": "512 MB RAM",
-      "storageRequirements": "5 GB",
-      "processorRequirements": "900 MHz Pentium III / Atom",
-      "softwareVersion": "Sagaris",
-      "publisher": {
-        "@id": "https://webinvictusos.neocities.org/#org"
-      }
-    }
-  ]
-}
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://webinvictusos.neocities.org/#website","url":"https://webinvictusos.neocities.org/","name":"InvictusOS","description":"A minimal operating system that keeps old machines alive.","inLanguage":"en","publisher":{"@id":"https://webinvictusos.neocities.org/#org"}},
+{"@type":"WebPage","@id":"https://webinvictusos.neocities.org/#webpage","url":"https://webinvictusos.neocities.org/","name":"InvictusOS – Lightweight, Fast, Reliable","isPartOf":{"@id":"https://webinvictusos.neocities.org/#website"},"about":{"@id":"https://webinvictusos.neocities.org/#os"},"primaryImageOfPage":"https://webinvictusos.neocities.org/assets/desktop.png","inLanguage":"en"},
+{"@type":"Organization","@id":"https://webinvictusos.neocities.org/#org","name":"InvictusOS","url":"https://webinvictusos.neocities.org/","logo":"https://webinvictusos.neocities.org/assets/logo.svg","sameAs":["https://github.com/Invictus-Project","https://x.com/OsInvictus82350","https://www.youtube.com/@InvictusOS","https://www.instagram.com/invictusos_/"],"member":[
+{"@type":"Person","name":"Sayansut Mohapatra","jobTitle":"Lead OS Developer"},
+{"@type":"Person","name":"Shreyans Das","jobTitle":"Visual Design"},
+{"@type":"Person","name":"Aarush Maharana","jobTitle":"OS Development & Testing"},
+{"@type":"Person","name":"Gaurav Mohapatra","jobTitle":"Content & Socials"},
+{"@type":"Person","name":"KM Karthikeyan","jobTitle":"Web & Testing"}]},
+{"@type":"SoftwareApplication","@id":"https://webinvictusos.neocities.org/#os","name":"InvictusOS","applicationCategory":"OperatingSystem","operatingSystem":"Linux 4.x based, 32-bit x86","description":"InvictusOS is a lightweight operating system designed to run on low-end and outdated laptops and desktops. It stays fast and responsive while keeping resource usage low.","image":"https://webinvictusos.neocities.org/assets/desktop.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"memoryRequirements":"512 MB RAM","storageRequirements":"5 GB","processorRequirements":"900 MHz Pentium III / Atom","softwareVersion":"Sagaris","publisher":{"@id":"https://webinvictusos.neocities.org/#org"}}]}
 </script>
-<!-- Styles: edit the labelled parts below -->
-<style>
-/* ===========================================================================
-   InvictusOS - styles
-
-   1. COLOUR TOKENS     - change the palette here (numbers are "R G B")
-   2. BASE              - page-wide defaults
-   3. COMPONENTS        - named classes for things that repeat (edit freely)
-   4. UTILITIES         - generated by Tailwind from the classes in the HTML
-   5. EXTRAS            - hand-written effects (wordmark sweep, tick marks)
-   ========================================================================= */
-
-/* ---------- 1. COLOUR TOKENS (edit these) ---------- */
-
-:root {
-  --c-navy:   10 10 28;
-  /* header, deep panels */
-  --c-ink:    0 0 0;
-  /* black bands + footer */
-  --c-card:   20 20 20;
-  /* dark cards */
-  --c-brand:  26 92 255;
-  /* bright blue (buttons, FAQ band) */
-  --c-link:   77 163 255;
-  /* light blue links */
-  --c-ok:     34 197 94;
-  /* green ("Available", ticks) */
-  --c-indigo: 26 26 166;
-  /* gradient start (top-left) */
-  --c-mid:    28 34 150;
-  /* gradient middle */
-  --c-teal:   29 91 134;
-  /* gradient end (bottom-right) */
-}
-
-/* ---------- 2. BASE (browser reset + page defaults) ---------- */
-
-/* ---------- 2. BASE (browser reset + page defaults; generated) ---------- */
-*, ::before, ::after { --tw-border-spacing-x:   0; --tw-border-spacing-y:   0; --tw-translate-x:   0; --tw-translate-y:   0; --tw-rotate:   0; --tw-skew-x:   0; --tw-skew-y:   0; --tw-scale-x:   1; --tw-scale-y:   1; --tw-pan-x:    ; --tw-pan-y:    ; --tw-pinch-zoom:    ; --tw-scroll-snap-strictness:   proximity; --tw-gradient-from-position:    ; --tw-gradient-via-position:    ; --tw-gradient-to-position:    ; --tw-ordinal:    ; --tw-slashed-zero:    ; --tw-numeric-figure:    ; --tw-numeric-spacing:    ; --tw-numeric-fraction:    ; --tw-ring-inset:    ; --tw-ring-offset-width:   0px; --tw-ring-offset-color:   #fff; --tw-ring-color:   rgb(59 130 246 / 0.5); --tw-ring-offset-shadow:   0 0 #0000; --tw-ring-shadow:   0 0 #0000; --tw-shadow:   0 0 #0000; --tw-shadow-colored:   0 0 #0000; --tw-blur:    ; --tw-brightness:    ; --tw-contrast:    ; --tw-grayscale:    ; --tw-hue-rotate:    ; --tw-invert:    ; --tw-saturate:    ; --tw-sepia:    ; --tw-drop-shadow:    ; --tw-backdrop-blur:    ; --tw-backdrop-brightness:    ; --tw-backdrop-contrast:    ; --tw-backdrop-grayscale:    ; --tw-backdrop-hue-rotate:    ; --tw-backdrop-invert:    ; --tw-backdrop-opacity:    ; --tw-backdrop-saturate:    ; --tw-backdrop-sepia:    ; --tw-contain-size:    ; --tw-contain-layout:    ; --tw-contain-paint:    ; --tw-contain-style:    ; }
-::backdrop { --tw-border-spacing-x:   0; --tw-border-spacing-y:   0; --tw-translate-x:   0; --tw-translate-y:   0; --tw-rotate:   0; --tw-skew-x:   0; --tw-skew-y:   0; --tw-scale-x:   1; --tw-scale-y:   1; --tw-pan-x:    ; --tw-pan-y:    ; --tw-pinch-zoom:    ; --tw-scroll-snap-strictness:   proximity; --tw-gradient-from-position:    ; --tw-gradient-via-position:    ; --tw-gradient-to-position:    ; --tw-ordinal:    ; --tw-slashed-zero:    ; --tw-numeric-figure:    ; --tw-numeric-spacing:    ; --tw-numeric-fraction:    ; --tw-ring-inset:    ; --tw-ring-offset-width:   0px; --tw-ring-offset-color:   #fff; --tw-ring-color:   rgb(59 130 246 / 0.5); --tw-ring-offset-shadow:   0 0 #0000; --tw-ring-shadow:   0 0 #0000; --tw-shadow:   0 0 #0000; --tw-shadow-colored:   0 0 #0000; --tw-blur:    ; --tw-brightness:    ; --tw-contrast:    ; --tw-grayscale:    ; --tw-hue-rotate:    ; --tw-invert:    ; --tw-saturate:    ; --tw-sepia:    ; --tw-drop-shadow:    ; --tw-backdrop-blur:    ; --tw-backdrop-brightness:    ; --tw-backdrop-contrast:    ; --tw-backdrop-grayscale:    ; --tw-backdrop-hue-rotate:    ; --tw-backdrop-invert:    ; --tw-backdrop-opacity:    ; --tw-backdrop-saturate:    ; --tw-backdrop-sepia:    ; --tw-contain-size:    ; --tw-contain-layout:    ; --tw-contain-paint:    ; --tw-contain-style:    ; }
-/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */ /* 1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4) 2. Allow adding a border to an element by just adding a border-width. (https://github.com/tailwindcss/tailwindcss/pull/116) */ *, ::before, ::after { box-sizing: border-box; /* 1 */ border-width: 0; /* 2 */ border-style: solid; /* 2 */ border-color: #e5e7eb; /* 2 */ }
-::before, ::after { --tw-content: ''; }
-/* 1. Use a consistent sensible line-height in all browsers. 2. Prevent adjustments of font size after orientation changes in iOS. 3. Use a more readable tab size. 4. Use the user's configured `sans` font-family by default. 5. Use the user's configured `sans` font-feature-settings by default. 6. Use the user's configured `sans` font-variation-settings by default. 7. Disable tap highlights on iOS */ html, :host { line-height: 1.5; /* 1 */ -webkit-text-size-adjust: 100%; /* 2 */ -moz-tab-size: 4; /* 3 */ -o-tab-size: 4; tab-size: 4; /* 3 */ font-family: Manrope, system-ui, -apple-system, Segoe UI, sans-serif; /* 4 */ font-feature-settings: normal; /* 5 */ font-variation-settings: normal; /* 6 */ -webkit-tap-highlight-color: transparent; /* 7 */ }
-/* 1. Remove the margin in all browsers. 2. Inherit line-height from `html` so users can set them as a class directly on the `html` element. */ body { margin: 0; /* 1 */ line-height: inherit; /* 2 */ }
-/* 1. Add the correct height in Firefox. 2. Correct the inheritance of border color in Firefox. (https://bugzilla.mozilla.org/show_bug.cgi?id=190655) 3. Ensure horizontal rules are visible by default. */ hr { height: 0; /* 1 */ color: inherit; /* 2 */ border-top-width: 1px; /* 3 */ }
-/* Add the correct text decoration in Chrome, Edge, and Safari. */ abbr:where([title]) { -webkit-text-decoration: underline dotted; text-decoration: underline dotted; }
-/* Remove the default font size and weight for headings. */ h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
-/* Reset links to optimize for opt-in styling instead of opt-out. */ a { color: inherit; text-decoration: inherit; }
-/* Add the correct font weight in Edge and Safari. */ b, strong { font-weight: bolder; }
-/* 1. Use the user's configured `mono` font-family by default. 2. Use the user's configured `mono` font-feature-settings by default. 3. Use the user's configured `mono` font-variation-settings by default. 4. Correct the odd `em` font sizing in all browsers. */ code, kbd, samp, pre { font-family: JetBrains Mono, ui-monospace, Menlo, Consolas, monospace; /* 1 */ font-feature-settings: normal; /* 2 */ font-variation-settings: normal; /* 3 */ font-size: 1em; /* 4 */ }
-/* Add the correct font size in all browsers. */ small { font-size: 80%; }
-/* Prevent `sub` and `sup` elements from affecting the line height in all browsers. */ sub, sup { font-size: 75%; line-height: 0; position: relative; vertical-align: baseline; }
-sub { bottom: -0.25em; }
-sup { top: -0.5em; }
-/* 1. Remove text indentation from table contents in Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=999088, https://bugs.webkit.org/show_bug.cgi?id=201297) 2. Correct table border color inheritance in all Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=935729, https://bugs.webkit.org/show_bug.cgi?id=195016) 3. Remove gaps between table borders by default. */ table { text-indent: 0; /* 1 */ border-color: inherit; /* 2 */ border-collapse: collapse; /* 3 */ }
-/* 1. Change the font styles in all browsers. 2. Remove the margin in Firefox and Safari. 3. Remove default padding in all browsers. */ button, input, optgroup, select, textarea { font-family: inherit; /* 1 */ font-feature-settings: inherit; /* 1 */ font-variation-settings: inherit; /* 1 */ font-size: 100%; /* 1 */ font-weight: inherit; /* 1 */ line-height: inherit; /* 1 */ letter-spacing: inherit; /* 1 */ color: inherit; /* 1 */ margin: 0; /* 2 */ padding: 0; /* 3 */ }
-/* Remove the inheritance of text transform in Edge and Firefox. */ button, select { text-transform: none; }
-/* 1. Correct the inability to style clickable types in iOS and Safari. 2. Remove default button styles. */ button, input:where([type='button']), input:where([type='reset']), input:where([type='submit']) { -webkit-appearance: button; /* 1 */ background-color: transparent; /* 2 */ background-image: none; /* 2 */ }
-/* Use the modern Firefox focus style for all focusable elements. */ :-moz-focusring { outline: auto; }
-/* Remove the additional `:invalid` styles in Firefox. (https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737) */ :-moz-ui-invalid { box-shadow: none; }
-/* Add the correct vertical alignment in Chrome and Firefox. */ progress { vertical-align: baseline; }
-/* Correct the cursor style of increment and decrement buttons in Safari. */ ::-webkit-inner-spin-button, ::-webkit-outer-spin-button { height: auto; }
-/* 1. Correct the odd appearance in Chrome and Safari. 2. Correct the outline style in Safari. */ [type='search'] { -webkit-appearance: textfield; /* 1 */ outline-offset: -2px; /* 2 */ }
-/* Remove the inner padding in Chrome and Safari on macOS. */ ::-webkit-search-decoration { -webkit-appearance: none; }
-/* 1. Correct the inability to style clickable types in iOS and Safari. 2. Change font properties to `inherit` in Safari. */ ::-webkit-file-upload-button { -webkit-appearance: button; /* 1 */ font: inherit; /* 2 */ }
-/* Add the correct display in Chrome and Safari. */ summary { display: list-item; }
-/* Removes the default spacing and border for appropriate elements. */ blockquote, dl, dd, h1, h2, h3, h4, h5, h6, hr, figure, p, pre { margin: 0; }
-fieldset { margin: 0; padding: 0; }
-legend { padding: 0; }
-ol, ul, menu { list-style: none; margin: 0; padding: 0; }
-/* Reset default styling for dialogs. */ dialog { padding: 0; }
-/* Prevent resizing textareas horizontally by default. */ textarea { resize: vertical; }
-/* 1. Reset the default placeholder opacity in Firefox. (https://github.com/tailwindlabs/tailwindcss/issues/3300) 2. Set the default placeholder color to the user's configured gray 400 color. */ input::-moz-placeholder, textarea::-moz-placeholder { opacity: 1; /* 1 */ color: #9ca3af; /* 2 */ }
-input::placeholder, textarea::placeholder { opacity: 1; /* 1 */ color: #9ca3af; /* 2 */ }
-/* Set the default cursor for buttons. */ button, [role="button"] { cursor: pointer; }
-/* Make sure disabled buttons don't get the pointer cursor. */ :disabled { cursor: default; }
-/* 1. Make replaced elements `display: block` by default. (https://github.com/mozdevs/cssremedy/issues/14) 2. Add `vertical-align: middle` to align replaced elements more sensibly by default. (https://github.com/jensimmons/cssremedy/issues/14#issuecomment-634934210) This can trigger a poorly considered lint error in some tools but is included by design. */ img, svg, video, canvas, audio, iframe, embed, object { display: block; /* 1 */ vertical-align: middle; /* 2 */ }
-/* Constrain images and videos to the parent width and preserve their intrinsic aspect ratio. (https://github.com/mozdevs/cssremedy/issues/14) */ img, video { max-width: 100%; height: auto; }
-/* Make elements with the HTML hidden attribute stay hidden by default */ [hidden]:where(:not([hidden="until-found"])) { display: none; }
-html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; }
-}
-
-/* ---------- 3. COMPONENTS (one class per element: section-tag[-number]; edit freely) ---------- */
-.section-title { font-family:   Sora, system-ui, sans-serif; font-size:   3.75rem; font-weight:   800; line-height:   .95; letter-spacing:   -0.05em; }
-@media (min-width: 768px) { .section-title { font-size:   6rem; line-height:   1; }
-}
-.feature-title { font-family:   Sora, system-ui, sans-serif; font-size:   1.875rem; line-height:   2.25rem; font-weight:   700; letter-spacing:   -0.025em; }
-.history-title { display:   flex; align-items:   flex-start; gap:   1rem; font-family:   Sora, system-ui, sans-serif; font-size:   1.875rem; line-height:   2.25rem; font-weight:   700; line-height:   1.25; letter-spacing:   -0.025em; }
-@media (min-width: 768px) { .history-title { grid-column:   span 5 / span 5; font-size:   2.25rem; line-height:   2.5rem; }
-}
-.team-name { font-family:   Sora, system-ui, sans-serif; font-size:   1.5rem; line-height:   2rem; font-weight:   700; line-height:   1.25; letter-spacing:   -0.025em; }
-.team-role { margin-top:   0.5rem; font-family:   JetBrains Mono, ui-monospace, Menlo, Consolas, monospace; font-size:   0.75rem; line-height:   1rem; color:   rgb(255 255 255 / 0.7); }
-.group:hover .team-role { color:   rgb(var(--c-navy) / 0.7); }
-.foot-heading { margin-bottom:   0.5rem; font-family:   JetBrains Mono, ui-monospace, Menlo, Consolas, monospace; font-size:   0.75rem; line-height:   1rem; font-weight:   700; text-transform:   uppercase; letter-spacing:   .12em; }
-/* Layout */ .section-wrap { position:   relative; margin-left:   auto; margin-right:   auto; max-width:   80rem; padding-left:   1.25rem; padding-right:   1.25rem; padding-top:   6rem; padding-bottom:   6rem; }
-.section-wrap::before { position:   absolute; left:   1.25rem; right:   1.25rem; top:   0px; height:   1px; background-image:   linear-gradient(to right, var(--tw-gradient-stops)); --tw-gradient-from:   transparent var(--tw-gradient-from-position); --tw-gradient-to:   rgb(0 0 0 / 0) var(--tw-gradient-to-position); --tw-gradient-stops:   var(--tw-gradient-from), var(--tw-gradient-to); --tw-gradient-to:   rgb(255 255 255 / 0)  var(--tw-gradient-to-position); --tw-gradient-stops:   var(--tw-gradient-from), rgb(255 255 255 / 0.3) var(--tw-gradient-via-position), var(--tw-gradient-to); --tw-gradient-to:   transparent var(--tw-gradient-to-position); --tw-content:   ''; content:   var(--tw-content); }
-@media (min-width: 768px) { .section-wrap { padding-top:   9rem; padding-bottom:   9rem; }
-}
-/* Navigation & links */ .nav-link { display:   flex; min-height:   48px; align-items:   center; border-radius:   0.5rem; padding-left:   0.75rem; padding-right:   0.75rem; font-weight:   500; --tw-text-opacity:   1; color:   rgb(var(--c-link) / var(--tw-text-opacity, 1)); }
-.nav-link:hover { --tw-text-opacity:   1; color:   rgb(255 255 255 / var(--tw-text-opacity, 1)); }
-.quick-chip { display:   flex; min-height:   48px; align-items:   center; white-space:   nowrap; border-radius:   9999px; border-width:   1px; border-color:   rgb(255 255 255 / 0.2); padding-left:   1.25rem; padding-right:   1.25rem; font-size:   0.875rem; line-height:   1.25rem; transition-property:   color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-backdrop-filter; transition-property:   color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter; transition-property:   color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-backdrop-filter; transition-timing-function:   cubic-bezier(0.4, 0, 0.2, 1); transition-duration:   150ms; }
-.quick-chip:hover { --tw-border-opacity:   1; border-color:   rgb(255 255 255 / var(--tw-border-opacity, 1)); --tw-bg-opacity:   1; background-color:   rgb(255 255 255 / var(--tw-bg-opacity, 1)); --tw-text-opacity:   1; color:   rgb(var(--c-navy) / var(--tw-text-opacity, 1)); }
-.brand-link { display:   flex; min-height:   48px; align-items:   center; gap:   0.625rem; font-family:   Sora, system-ui, sans-serif; font-size:   1.125rem; line-height:   1.75rem; font-weight:   700; }
-.foot-link { display:   flex; min-height:   48px; align-items:   center; --tw-text-opacity:   1; color:   rgb(var(--c-link) / var(--tw-text-opacity, 1)); }
-.foot-link:hover { --tw-text-opacity:   1; color:   rgb(255 255 255 / var(--tw-text-opacity, 1)); text-decoration-line:   underline; }
-.legal-link { display:   flex; min-height:   48px; align-items:   center; padding-left:   0.5rem; padding-right:   0.5rem; }
-.legal-link:hover { --tw-text-opacity:   1; color:   rgb(255 255 255 / var(--tw-text-opacity, 1)); }
-.link-row { display:   flex; min-height:   96px; align-items:   center; justify-content:   space-between; gap:   1rem; background-image:   linear-gradient(#fff,#fff); background-size:   100% 0%; background-position:   bottom; background-repeat:   no-repeat; padding-left:   0.5rem; padding-right:   0.5rem; font-family:   Sora, system-ui, sans-serif; font-size:   3rem; line-height:   1; font-weight:   800; letter-spacing:   -0.05em; transition-property:   background-size,color,padding; transition-timing-function:   cubic-bezier(0.4, 0, 0.2, 1); transition-duration:   500ms; }
-.link-row:hover { background-size:   100% 100%; padding-left:   1.5rem; padding-right:   1.5rem; --tw-text-opacity:   1; color:   rgb(var(--c-navy) / var(--tw-text-opacity, 1)); }
-@media (min-width: 768px) { .link-row { font-size:   4.5rem; line-height:   1; }
-}
-.link-row-arrow { height:   2.5rem; width:   2.5rem; flex-shrink:   0; --tw-rotate:   -45deg; transform:   translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); fill:   none; stroke:   currentColor; stroke-width:   2; transition-property:   transform; transition-timing-function:   cubic-bezier(0.4, 0, 0.2, 1); transition-duration:   500ms; stroke-linecap:   round; stroke-linejoin:   round; }
-.group:hover .link-row-arrow { --tw-rotate:   0deg; transform:   translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
-@media (min-width: 768px) { .link-row-arrow { height:   3.5rem; width:   3.5rem; }
-}
-/* Icons */ .icon-sm { height:   1.25rem; width:   1.25rem; fill:   none; stroke:   currentColor; stroke-width:   2; stroke-linecap:   round; stroke-linejoin:   round; }
-.icon-md { height:   1.5rem; width:   1.5rem; flex-shrink:   0; fill:   none; stroke:   currentColor; stroke-width:   2; stroke-linecap:   round; stroke-linejoin:   round; }
-.icon-tick { height:   1.5rem; width:   1.5rem; flex-shrink:   0; fill:   none; stroke:   rgb(var(--c-ok) / 1); stroke-width:   3; stroke-linecap:   round; stroke-linejoin:   round; }
-/* About / stats */ .stat-cell { display:   flex; flex-direction:   column-reverse; justify-content:   flex-end; gap:   0.75rem; --tw-bg-opacity:   1; background-color:   rgb(var(--c-card) / var(--tw-bg-opacity, 1)); padding:   2rem; }
-.stat-value { font-family:   Sora, system-ui, sans-serif; font-size:   3rem; line-height:   1; font-weight:   800; --tw-numeric-spacing:   tabular-nums; font-variant-numeric:   var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction); letter-spacing:   -0.05em; --tw-text-opacity:   1; color:   rgb(255 255 255 / var(--tw-text-opacity, 1)); }
-@media (min-width: 1280px) { .stat-value { font-size:   3.75rem; line-height:   1; }
-}
-/* System requirements */ .req-row { display:   flex; align-items:   center; gap:   1rem; padding-top:   1rem; padding-bottom:   1rem; font-size:   1.25rem; line-height:   1.75rem; font-weight:   500; }
-@media (min-width: 768px) { .req-row { font-size:   1.5rem; line-height:   2rem; }
-}
-/* Features */ .feature-card { position:   relative; display:   flex; height:   100%; min-height:   22rem; flex-direction:   column; justify-content:   flex-end; gap:   0.75rem; overflow:   hidden; border-radius:   1.5rem; border-width:   1px; border-color:   rgb(255 255 255 / 0.15); --tw-bg-opacity:   1; background-color:   rgb(var(--c-card) / var(--tw-bg-opacity, 1)); background-image:   linear-gradient(160deg,rgba(34,197,94,.1),transparent 50%); padding:   2rem; }
-.feature-glyph { position:   absolute; right:   -1rem; top:   -2rem; font-family:   Sora, system-ui, sans-serif; font-size:   11rem; font-weight:   800; line-height:   1; letter-spacing:   -0.05em; color:   rgb(255 255 255 / .06); transition-property:   color, background-color, border-color, text-decoration-color, fill, stroke; transition-timing-function:   cubic-bezier(0.4, 0, 0.2, 1); transition-duration:   300ms; }
-.group:hover .feature-glyph { color:   rgb(var(--c-brand) / 0.4); }
-.pill-ok { width:   -moz-fit-content; width:   fit-content; border-radius:   9999px; border-width:   1px; border-color:   rgb(var(--c-ok) / 0.6); background-color:   rgb(var(--c-ok) / 0.15); padding-left:   0.75rem; padding-right:   0.75rem; padding-top:   0.25rem; padding-bottom:   0.25rem; font-family:   JetBrains Mono, ui-monospace, Menlo, Consolas, monospace; font-size:   11px; text-transform:   uppercase; letter-spacing:   0.1em; --tw-text-opacity:   1; color:   rgb(74 222 128 / var(--tw-text-opacity, 1)); }
-/* History timeline */ .history-row { position:   relative; display:   grid; gap:   1rem; border-top-width:   1px; border-color:   rgb(255 255 255 / 0.3); padding-top:   2.5rem; padding-bottom:   2.5rem; }
-@media (min-width: 768px) { .history-row { grid-template-columns:   repeat(12, minmax(0, 1fr)); gap:   2rem; }
-}
-.history-bar { position:   absolute; left:   0px; right:   0px; top:   -1px; height:   0.125rem; transform-origin:   left; --tw-bg-opacity:   1; background-color:   rgb(var(--c-link) / var(--tw-bg-opacity, 1)); }
-.history-dot { margin-top:   0.75rem; height:   0.75rem; width:   0.75rem; flex-shrink:   0; border-radius:   9999px; --tw-bg-opacity:   1; background-color:   rgb(45 123 255 / var(--tw-bg-opacity, 1)); --tw-ring-offset-shadow:   var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color); --tw-ring-shadow:   var(--tw-ring-inset) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color); box-shadow:   var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000); --tw-ring-color:   rgb(45 123 255 / 0.3); }
-/* Creators */ .team-card { display:   flex; height:   100%; flex-direction:   column; gap:   1.5rem; border-radius:   1.5rem; border-width:   1px; border-color:   rgb(255 255 255 / 0.15); --tw-bg-opacity:   1; background-color:   rgb(var(--c-card) / var(--tw-bg-opacity, 1)); padding:   1.5rem; transition-property:   color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-backdrop-filter; transition-property:   color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter; transition-property:   color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-backdrop-filter; transition-timing-function:   cubic-bezier(0.4, 0, 0.2, 1); transition-duration:   300ms; }
-.team-card:hover { --tw-bg-opacity:   1; background-color:   rgb(255 255 255 / var(--tw-bg-opacity, 1)); --tw-text-opacity:   1; color:   rgb(var(--c-navy) / var(--tw-text-opacity, 1)); }
-.avatar-ring { display:   block; height:   102px; width:   102px; border-radius:   9999px; background-image:   conic-gradient(from 180deg,rgb(var(--c-brand)),rgb(var(--c-link)),rgb(var(--c-teal)),rgb(var(--c-brand))); padding:   3px; }
-/* Developer table */ .spec-row { display:   grid; gap:   0.25rem; padding:   1.75rem; }
-@media (min-width: 640px) { .spec-row { grid-template-columns:   9rem 1fr; gap:   1.5rem; }
-}
-/* ===== Per-element styles (one class per element, named  section-tag[-number]) ===== */ /* page: container */ .page-body { min-height:   100vh; overflow-x:   hidden; font-family:   Manrope, system-ui, -apple-system, Segoe UI, sans-serif; font-size:   1rem; line-height:   1.5rem; line-height:   1.625; -webkit-font-smoothing:   antialiased; -moz-osx-font-smoothing:   grayscale; }
-/* layer: "Skip to content" */ .layer-div { pointer-events:   none; position:   fixed; inset:   0px; z-index:   -20; opacity:   0.5; }
-/* layer: "Skip to content" */ .layer-div2 { pointer-events:   none; position:   fixed; inset:   0px; z-index:   -10; background-image:   linear-gradient(rgba(0,0,0,.34) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,.34) 1px, transparent 1px); background-size:   48px 48px; }
-/* layer: "Skip to content" */ .layer-div3 { pointer-events:   none; position:   fixed; inset:   0px; z-index:   55; background-image:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity:   .07; mix-blend-mode:   overlay; }
-/* layer: container */ .layer-a { position:   absolute; left:   0.75rem; top:   -4rem; z-index:   100; border-radius:   0.5rem; --tw-bg-opacity:   1; background-color:   rgb(255 255 255 / var(--tw-bg-opacity, 1)); padding-left:   1.25rem; padding-right:   1.25rem; padding-top:   0.75rem; padding-bottom:   0.75rem; font-weight:   700; --tw-text-opacity:   1; color:   rgb(var(--c-navy) / var(--tw-text-opacity, 1)); }
-.layer-a:focus { top:   0.75rem; }
-/* layer: container */ .layer-svg { position:   absolute; height:   0px; width:   0px; }
-/* head: "InvictusOS" */ .head-header { position:   sticky; top:   0px; z-index:   50; border-bottom-width:   1px; border-color:   rgb(255 255 255 / 0.1); background-color:   rgb(var(--c-navy) / 0.85); --tw-backdrop-blur:   blur(12px); -webkit-backdrop-filter:   var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia); backdrop-filter:   var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia); }
-/* head: "InvictusOS" */ .head-div { position:   relative; margin-left:   auto; margin-right:   auto; display:   flex; min-height:   68px; max-width:   80rem; align-items:   center; gap:   1rem; padding-left:   1.25rem; padding-right:   1.25rem; }
-/* head: "Requirements" */ .head-img { height:   2rem; width:   auto; }
-/* head: "Animations" */ .head-button { display:   none; min-height:   48px; align-items:   center; gap:   0.625rem; border-radius:   9999px; border-width:   1px; border-color:   rgb(255 255 255 / 0.2); padding-left:   0.75rem; padding-right:   0.75rem; font-size:   0.875rem; line-height:   1.25rem; font-weight:   500; color:   rgb(255 255 255 / 0.85); }
-.head-button:hover { border-color:   rgb(255 255 255 / 0.5); }
-@media (min-width: 768px) { .head-button { margin-left:   0.5rem; display:   inline-flex; }
-}
-/* head: container */ .head-span { position:   absolute; width:   1px; height:   1px; padding:   0; margin:   -1px; overflow:   hidden; clip:   rect(0, 0, 0, 0); white-space:   nowrap; border-width:   0; }
-@media (min-width: 640px) { .head-span { position:   static; width:   auto; height:   auto; padding:   0; margin:   0; overflow:   visible; clip:   auto; white-space:   normal; }
-}
-/* head: "Download" */ .head-span2 { position:   relative; height:   1.5rem; width:   2.75rem; border-radius:   9999px; background-color:   rgb(255 255 255 / 0.2); transition-property:   color, background-color, border-color, text-decoration-color, fill, stroke; transition-timing-function:   cubic-bezier(0.4, 0, 0.2, 1); transition-duration:   150ms; }
-.group[aria-checked="true"] .head-span2 { --tw-bg-opacity:   1; background-color:   rgb(var(--c-brand) / var(--tw-bg-opacity, 1)); }
-/* head: "Download" */ .head-span3 { position:   absolute; left:   0.125rem; top:   0.125rem; height:   1.25rem; width:   1.25rem; border-radius:   9999px; --tw-bg-opacity:   1; background-color:   rgb(255 255 255 / var(--tw-bg-opacity, 1)); transition-property:   transform; transition-timing-function:   cubic-bezier(0.4, 0, 0.2, 1); transition-duration:   150ms; }
-.group[aria-checked="true"] .head-span3 { --tw-translate-x:   1.25rem; transform:   translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
-/* head: container */ .head-a { display:   none; min-height:   48px; align-items:   center; border-radius:   0.75rem; --tw-bg-opacity:   1; background-color:   rgb(255 255 255 / var(--tw-bg-opacity, 1)); padding-left:   1.25rem; padding-right:   1.25rem; font-weight:   700; --tw-text-opacity:   1; color:   rgb(var(--c-navy) / var(--tw-text-opacity, 1)); transition-property:   color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-backdrop-filter; transition-property:   color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter; transition-property:   color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-backdrop-filter; transition-timing-function:   cubic-bezier(0.4, 0, 0.2, 1); transition-duration:   150ms; }
-.head-a:hover { --tw-bg-opacity:   1; background-color:   rgb(239 246 255 / var(--tw-bg-opacity, 1)); }
-@media (min-width: 768px) { .head-a { margin-left:   0.5rem; display:   inline-flex; }
-}
-/* Header: desktop links + phone menu */ .head-nav { display:   none; }
-@media (min-width: 768px) { .head-nav { margin-left:   auto; display:   flex; align-items:   center; gap:   0.25rem; }
-}
-.burger { position:   relative; margin-left:   auto; display:   inline-flex; height:   3rem; width:   3rem; align-items:   center; justify-content:   center; border-radius:   0.75rem; border-width:   1px; border-color:   rgb(255 255 255 / 0.2); }
-@media (min-width: 768px) { .burger { display:   none; }
-}
-.mnav { position:   absolute; left:   0px; right:   0px; top:   100%; border-bottom-width:   1px; border-color:   rgb(255 255 255 / 0.1); --tw-bg-opacity:   1; background-color:   rgb(var(--c-navy) / var(--tw-bg-opacity, 1)); padding-left:   1.25rem; padding-right:   1.25rem; padding-bottom:   1.5rem; padding-top:   0.5rem; --tw-shadow:   0 25px 50px -12px rgb(0 0 0 / 0.25); --tw-shadow-colored:   0 25px 50px -12px var(--tw-shadow-color); box-shadow:   var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow); }
-@media (min-width: 768px) { .mnav { display:   none; }
-}
-.mnav-links { display:   flex; flex-direction:   column; }
-.mnav-link { display:   flex; min-height:   60px; align-items:   center; justify-content:   space-between; border-bottom-width:   1px; border-color:   rgb(255 255 255 / 0.1); font-family:   Sora, system-ui, sans-serif; font-size:   1.25rem; line-height:   1.75rem; font-weight:   600; }
-.mnav-link:hover { --tw-text-opacity:   1; color:   rgb(var(--c-link) / var(--tw-text-opacity, 1)); }
-.mnav-actions { margin-top:   1.25rem; display:   flex; flex-direction:   column; gap:   0.75rem; }
-.mnav-download { display:   flex; min-height:   56px; align-items:   center; justify-content:   center; border-radius:   9999px; --tw-bg-opacity:   1; background-color:   rgb(255 255 255 / var(--tw-bg-opacity, 1)); font-weight:   700; --tw-text-opacity:   1; color:   rgb(var(--c-navy) / var(--tw-text-opacity, 1)); }
-.mnav-download:hover { --tw-bg-opacity:   1; background-color:   rgb(239 246 255 / var(--tw-bg-opacity, 1)); }
-.mnav-switch { display:   flex; min-height:   56px; align-items:   center; justify-content:   space-between; border-radius:   9999px; border-width:   1px; border-color:   rgb(255 255 255 / 0.15); padding-left:   1.25rem; padding-right:   1.25rem; font-size:   0.875rem; line-height:   1.25rem; font-weight:   500; color:   rgb(255 255 255 / 0.85); }
-/* hero: container */ .hero-section { position:   relative; margin-left:   auto; margin-right:   auto; display:   flex; max-width:   1500px; flex-direction:   column; justify-content:   center; padding-left:   1.25rem; padding-right:   1.25rem; padding-bottom:   2.5rem; padding-top:   2rem; }
-@media (min-width: 1024px) { .hero-section { min-height:   calc(100svh - 68px - 72px); }
-}
-/* hero: container */ .hero-span { pointer-events:   none; position:   absolute; right:   -8rem; top:   1rem; z-index:   -10; height:   22rem; width:   22rem; border-radius:   9999px; background-color:   rgb(var(--c-brand) / 0.35); --tw-blur:   blur(100px); filter:   var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow); }
-@media (prefers-reduced-motion: no-preference) { @keyframes drift { }
-.hero-span { animation:   drift 16s ease-in-out infinite; }
-}
-@media (min-width: 768px) { .hero-span { height:   34rem; width:   34rem; }
-}
-/* hero: "InvictusOS" */ .hero-span2 { pointer-events:   none; position:   absolute; left:   -8rem; bottom:   0px; z-index:   -10; height:   20rem; width:   20rem; border-radius:   9999px; background-color:   rgb(var(--c-teal) / 0.6); --tw-blur:   blur(100px); filter:   var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow); }
-@media (prefers-reduced-motion: no-preference) { @keyframes drift { }
-.hero-span2 { animation:   drift 16s ease-in-out infinite; }
-}
-@media (min-width: 768px) { .hero-span2 { height:   30rem; width:   30rem; }
-}
-/* hero: "InvictusOS" */ .hero-h1 { margin-top:   0.75rem; white-space:   nowrap; font-family:   Sora, system-ui, sans-serif; font-size:   min(12.5vw,13rem); font-weight:   800; line-height:   1; letter-spacing:   -.025em; will-change:   transform; }
-/* hero: "n" */ .hero-span3 { display:   inline-block; -webkit-background-clip:   text; background-clip:   text; color:   transparent; }
-/* hero: "Lightweight | Fast | Reliable" */ .hero-div { margin-top:   2rem; display:   grid; align-items:   center; gap:   2.5rem; }
-@media (min-width: 1024px) { .hero-div { grid-template-columns:   repeat(12, minmax(0, 1fr)); }
-}
-/* hero: "Lightweight | Fast | Reliable" */ .hero-img { height:   4rem; width:   auto; }
-/* hero: "A minimal operating system that ke" */ .hero-p { margin-top:   1.25rem; font-family:   JetBrains Mono, ui-monospace, Menlo, Consolas, monospace; font-size:   0.875rem; line-height:   1.25rem; letter-spacing:   0.025em; }
-/* hero: "Download" */ .hero-p2 { margin-top:   1rem; max-width:   28rem; font-family:   Sora, system-ui, sans-serif; font-size:   1.875rem; line-height:   2.25rem; font-weight:   500; line-height:   1.25; letter-spacing:   -0.025em; }
-/* hero: "Download" */ .hero-div2 { margin-top:   2rem; display:   flex; flex-wrap:   wrap; gap:   0.875rem; }
-/* hero: "Download" */ .hero-a { display:   inline-flex; min-height:   56px; align-items:   center; gap:   0.75rem; border-radius:   9999px; --tw-bg-opacity:   1; background-color:   rgb(255 255 255 / var(--tw-bg-opacity, 1)); padding-left:   2rem; padding-right:   2rem; font-weight:   700; --tw-text-opacity:   1; color:   rgb(var(--c-navy) / var(--tw-text-opacity, 1)); transition-property:   color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-backdrop-filter; transition-property:   color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter; transition-property:   color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-backdrop-filter; transition-timing-function:   cubic-bezier(0.4, 0, 0.2, 1); transition-duration:   150ms; }
-.hero-a:hover { --tw-bg-opacity:   1; background-color:   rgb(var(--c-brand) / var(--tw-bg-opacity, 1)); --tw-text-opacity:   1; color:   rgb(255 255 255 / var(--tw-text-opacity, 1)); }
-/* hero: container */ .hero-a2 { display:   inline-flex; min-height:   56px; align-items:   center; gap:   0.75rem; border-radius:   9999px; border-width:   1px; border-color:   rgb(255 255 255 / 0.5); padding-left:   2rem; padding-right:   2rem; font-weight:   500; transition-property:   color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-backdrop-filter; transition-property:   color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter; transition-property:   color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-backdrop-filter; transition-timing-function:   cubic-bezier(0.4, 0, 0.2, 1); transition-duration:   150ms; }
-.hero-a2:hover { --tw-border-opacity:   1; border-color:   rgb(255 255 255 / var(--tw-border-opacity, 1)); background-color:   rgb(255 255 255 / 0.1); }
-/* hero: container */ .hero-figure { position:   relative; }
-@media (min-width: 1024px) { .hero-figure { grid-column:   span 6 / span 6; }
-}
-/* hero: container */ .hero-span4 { position:   absolute; inset:   -1.5rem; z-index:   -10; border-radius:   3rem; background-image:   linear-gradient(to bottom right, var(--tw-gradient-stops)); --tw-gradient-from:   rgb(var(--c-brand) / 0.5) var(--tw-gradient-from-position); --tw-gradient-to:   rgb(var(--c-brand) / 0) var(--tw-gradient-to-position); --tw-gradient-stops:   var(--tw-gradient-from), var(--tw-gradient-to); --tw-gradient-to:   rgb(var(--c-teal) / 0.4) var(--tw-gradient-to-position); --tw-blur:   blur(64px); filter:   var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow); }
-/* hero: container */ .hero-span5 { position:   absolute; inset:   -1.25rem; border-radius:   2.5rem; border-width:   1px; border-color:   rgb(255 255 255 / 0.15); }
-/* hero: container */ .hero-span6 { position:   absolute; left:   -0.75rem; top:   -0.75rem; height:   1.75rem; width:   1.75rem; border-top-left-radius:   0.75rem; border-left-width:   2px; border-top-width:   2px; --tw-border-opacity:   1; border-color:   rgb(var(--c-link) / var(--tw-border-opacity, 1)); }
-/* hero: container */ .hero-span7 { position:   absolute; right:   -0.75rem; top:   -0.75rem; height:   1.75rem; width:   1.75rem; border-top-right-radius:   0.75rem; border-right-width:   2px; border-top-width:   2px; --tw-border-opacity:   1; border-color:   rgb(var(--c-link) / var(--tw-border-opacity, 1)); }
-/* hero: container */ .hero-span8 { position:   absolute; bottom:   -0.75rem; left:   -0.75rem; height:   1.75rem; width:   1.75rem; border-bottom-left-radius:   0.75rem; border-bottom-width:   2px; border-left-width:   2px; --tw-border-opacity:   1; border-color:   rgb(var(--c-link) / var(--tw-border-opacity, 1)); }
-/* hero: container */ .hero-span9 { position:   absolute; bottom:   -0.75rem; right:   -0.75rem; height:   1.75rem; width:   1.75rem; border-bottom-right-radius:   0.75rem; border-bottom-width:   2px; border-right-width:   2px; --tw-border-opacity:   1; border-color:   rgb(var(--c-link) / var(--tw-border-opacity, 1)); }
-/* hero: "Quick links" */ .hero-img2 { display:   block; height:   auto; width:   100%; border-radius:   1.5rem; }
-/* quick: "Quick links" */ .quick-nav { position:   sticky; bottom:   0px; z-index:   40; display:   flex; align-items:   center; gap:   0.75rem; overflow-x:   auto; border-top-width:   1px; border-bottom-width:   1px; border-color:   rgb(255 255 255 / 0.1); --tw-bg-opacity:   1; background-color:   rgb(var(--c-ink) / var(--tw-bg-opacity, 1)); padding-left:   1.25rem; padding-right:   1.25rem; padding-top:   0.75rem; padding-bottom:   0.75rem; }
-/* quick: "About" */ .quick-span { white-space:   nowrap; font-family:   JetBrains Mono, ui-monospace, Menlo, Consolas, monospace; font-size:   11px; text-transform:   uppercase; letter-spacing:   .14em; color:   rgb(255 255 255 / 0.5); }
-/* about: container */ .about-p { margin-top:   2.5rem; max-width:   64rem; font-family:   Sora, system-ui, sans-serif; font-size:   1.5rem; line-height:   2rem; font-weight:   500; line-height:   1.375; letter-spacing:   -0.025em; }
-@media (min-width: 768px) { .about-p { font-size:   2.25rem; line-height:   2.5rem; }
-}
-/* about: "Minimum RAM required" */ .about-dl { margin-top:   5rem; display:   grid; gap:   1px; overflow:   hidden; border-radius:   1.5rem; border-width:   1px; border-color:   rgb(255 255 255 / 0.2); background-color:   rgb(255 255 255 / 0.2); --tw-shadow:   0 0 90px -20px rgba(26,92,255,.55); --tw-shadow-colored:   0 0 90px -20px var(--tw-shadow-color); box-shadow:   var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow); }
-@media (min-width: 640px) { .about-dl { grid-template-columns:   repeat(2, minmax(0, 1fr)); }
-}
-@media (min-width: 1024px) { .about-dl { grid-template-columns:   repeat(4, minmax(0, 1fr)); }
-}
-/* about: "512" */ .about-dt { font-family:   JetBrains Mono, ui-monospace, Menlo, Consolas, monospace; font-size:   0.75rem; line-height:   1rem; color:   rgb(255 255 255 / 0.75); }
-/* about: "System Requirements" */ .about-dd { font-family:   Sora, system-ui, sans-serif; font-size:   3rem; line-height:   1; font-weight:   800; --tw-numeric-spacing:   tabular-nums; font-variant-numeric:   var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction); letter-spacing:   -0.05em; --tw-text-opacity:   1; color:   rgb(var(--c-brand) / var(--tw-text-opacity, 1)); }
-@media (min-width: 1280px) { .about-dd { font-size:   3.75rem; line-height:   1; }
-}
-/* req: "System Requirements" */ .req-section { border-top-width:   1px; border-color:   rgb(255 255 255 / 0.1); padding-top:   6rem; padding-bottom:   6rem; }
-@media (min-width: 768px) { .req-section { padding-top:   9rem; padding-bottom:   9rem; }
-}
-/* req: "System Requirements" */ .req-div { margin-left:   auto; margin-right:   auto; max-width:   80rem; padding-left:   1.25rem; padding-right:   1.25rem; }
-/* req: "Minimum" */ .req-div2 { margin-top:   4rem; display:   grid; gap:   1.25rem; }
-@media (min-width: 1024px) { .req-div2 { grid-template-columns:   repeat(2, minmax(0, 1fr)); }
-}
-/* req: "Minimum" */ .req-section2 { border-radius:   2rem; border-width:   1px; border-color:   rgb(255 255 255 / 0.15); --tw-bg-opacity:   1; background-color:   rgb(var(--c-ink) / var(--tw-bg-opacity, 1)); background-image:   radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px); background-size:   20px 20px; padding:   2rem; --tw-text-opacity:   1; color:   rgb(255 255 255 / var(--tw-text-opacity, 1)); }
-@media (min-width: 768px) { .req-section2 { padding:   3rem; }
-}
-/* req: "900 MHz Processor (Pentium III / A" */ .req-h3 { font-family:   Sora, system-ui, sans-serif; font-size:   1.875rem; line-height:   2.25rem; font-weight:   700; }
-/* req: "900 MHz Processor (Pentium III / A" */ .req-ul { margin-top:   1.5rem; }
-.req-ul > :not([hidden]) ~ :not([hidden]) { --tw-divide-y-reverse:   0; border-top-width:   calc(1px * calc(1 - var(--tw-divide-y-reverse))); border-bottom-width:   calc(1px * var(--tw-divide-y-reverse)); border-color:   rgb(255 255 255 / 0.15); }
-/* req: "Recommended" */ .req-section3 { border-radius:   2rem; --tw-bg-opacity:   1; background-color:   rgb(var(--c-brand) / var(--tw-bg-opacity, 1)); padding:   2rem; --tw-text-opacity:   1; color:   rgb(255 255 255 / var(--tw-text-opacity, 1)); --tw-shadow:   0 40px 120px -30px rgba(26,92,255,.9); --tw-shadow-colored:   0 40px 120px -30px var(--tw-shadow-color); box-shadow:   var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow); }
-@media (min-width: 768px) { .req-section3 { padding:   3rem; }
-}
-/* req: "1 GHz Processor" */ .req-ul2 { margin-top:   1.5rem; }
-.req-ul2 > :not([hidden]) ~ :not([hidden]) { --tw-divide-y-reverse:   0; border-top-width:   calc(1px * calc(1 - var(--tw-divide-y-reverse))); border-bottom-width:   calc(1px * var(--tw-divide-y-reverse)); border-color:   rgb(255 255 255 / 0.25); }
-/* feat: "iv" */ .feat-p { margin-top:   1.5rem; max-width:   36rem; font-size:   1.125rem; line-height:   1.75rem; color:   rgb(255 255 255 / 0.75); }
-/* feat: "iv" */ .feat-ul { margin-top:   4rem; display:   grid; gap:   1.25rem; }
-@media (min-width: 768px) { .feat-ul { grid-template-columns:   repeat(3, minmax(0, 1fr)); }
-}
-/* feat: "64" */ .feat-article { position:   relative; display:   flex; height:   100%; min-height:   22rem; flex-direction:   column; justify-content:   flex-end; gap:   0.75rem; overflow:   hidden; border-radius:   1.5rem; border-width:   1px; border-style:   dashed; border-color:   rgb(var(--c-link) / 0.5); --tw-bg-opacity:   1; background-color:   rgb(var(--c-ink) / var(--tw-bg-opacity, 1)); padding:   2rem; }
-/* feat: "64-bit Build" */ .feat-span { width:   -moz-fit-content; width:   fit-content; border-radius:   9999px; border-width:   1px; border-color:   rgb(var(--c-link) / 0.6); background-color:   rgb(var(--c-link) / 0.15); padding-left:   0.75rem; padding-right:   0.75rem; padding-top:   0.25rem; padding-bottom:   0.25rem; font-family:   JetBrains Mono, ui-monospace, Menlo, Consolas, monospace; font-size:   11px; text-transform:   uppercase; letter-spacing:   0.1em; --tw-text-opacity:   1; color:   rgb(125 211 252 / var(--tw-text-opacity, 1)); }
-/* faq: "Have any questions?" */ .faq-aside { overflow:   hidden; --tw-bg-opacity:   1; background-color:   rgb(var(--c-brand) / var(--tw-bg-opacity, 1)); background-image:   radial-gradient(50rem 30rem at 90% 50%,rgba(255,255,255,.18),transparent); padding-top:   5rem; padding-bottom:   5rem; }
-@media (min-width: 768px) { .faq-aside { padding-top:   7rem; padding-bottom:   7rem; }
-}
-/* faq: "Have any questions?" */ .faq-div { margin-left:   auto; margin-right:   auto; display:   flex; max-width:   80rem; flex-direction:   column; align-items:   flex-start; justify-content:   space-between; gap:   3rem; padding-left:   1.25rem; padding-right:   1.25rem; }
-@media (min-width: 1024px) { .faq-div { flex-direction:   row; align-items:   center; }
-}
-/* faq: "Find answers to questions about in" */ .faq-h2 { font-family:   Sora, system-ui, sans-serif; font-size:   3.75rem; font-weight:   800; line-height:   .95; letter-spacing:   -0.05em; }
-@media (min-width: 768px) { .faq-h2 { font-size:   6rem; line-height:   1; }
-}
-/* faq: container */ .faq-p { margin-top:   1.5rem; max-width:   28rem; font-size:   1.125rem; line-height:   1.75rem; color:   rgb(255 255 255 / 0.85); }
-/* faq: container */ .faq-div2 { position:   relative; flex-shrink:   0; padding:   3.5rem; }
-@media (min-width: 768px) { .faq-div2 { padding:   6rem; }
-}
-/* faq: container */ .faq-span { position:   absolute; inset:   0px; margin:   auto; height:   17rem; width:   17rem; border-radius:   9999px; border-width:   1px; border-color:   rgb(255 255 255 / 0.3); }
-@media (min-width: 768px) { .faq-span { height:   22rem; width:   22rem; }
-}
-/* faq: "Browse the FAQ" */ .faq-span2 { position:   absolute; inset:   0px; margin:   auto; height:   21rem; width:   21rem; border-radius:   9999px; border-width:   1px; border-color:   rgb(255 255 255 / 0.2); }
-@media (prefers-reduced-motion: no-preference) { @keyframes ring { }
-.faq-span2 { animation:   ring 5s ease-out infinite; }
-}
-@media (min-width: 768px) { .faq-span2 { height:   28rem; width:   28rem; }
-}
-/* faq: container */ .faq-a { position:   relative; display:   flex; height:   11rem; width:   11rem; flex-shrink:   0; flex-direction:   column; align-items:   center; justify-content:   center; gap:   0.5rem; border-radius:   9999px; --tw-bg-opacity:   1; background-color:   rgb(255 255 255 / var(--tw-bg-opacity, 1)); text-align:   center; font-weight:   700; --tw-text-opacity:   1; color:   rgb(var(--c-navy) / var(--tw-text-opacity, 1)); transition-property:   color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-backdrop-filter; transition-property:   color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter; transition-property:   color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-backdrop-filter; transition-timing-function:   cubic-bezier(0.4, 0, 0.2, 1); transition-duration:   300ms; }
-.faq-a:hover { --tw-scale-x:   1.05; --tw-scale-y:   1.05; transform:   translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); --tw-bg-opacity:   1; background-color:   rgb(var(--c-ink) / var(--tw-bg-opacity, 1)); --tw-text-opacity:   1; color:   rgb(255 255 255 / var(--tw-text-opacity, 1)); }
-@media (min-width: 768px) { .faq-a { height:   14rem; width:   14rem; font-size:   1.125rem; line-height:   1.75rem; }
-}
-/* faq: "History" */ .faq-svg { height:   2rem; width:   2rem; --tw-rotate:   -45deg; transform:   translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); fill:   none; stroke:   currentColor; stroke-width:   2; transition-property:   transform; transition-timing-function:   cubic-bezier(0.4, 0, 0.2, 1); transition-duration:   300ms; stroke-linecap:   round; stroke-linejoin:   round; }
-.group:hover .faq-svg { --tw-rotate:   0deg; transform:   translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
-/* hist: "Origins" */ .hist-p { margin-top:   1.5rem; font-family:   JetBrains Mono, ui-monospace, Menlo, Consolas, monospace; font-size:   0.875rem; line-height:   1.25rem; color:   rgb(255 255 255 / 0.75); }
-/* hist: "Continuous development" */ .hist-p2 { font-size:   1.125rem; line-height:   1.75rem; color:   rgb(255 255 255 / 0.75); }
-@media (min-width: 768px) { .hist-p2 { grid-column:   span 7 / span 7; }
-}
-/* hist: "InvictusOS Sagaris release" */ .hist-li { position:   relative; display:   grid; gap:   1rem; border-top-width:   1px; --tw-border-opacity:   1; border-color:   rgb(var(--c-ok) / var(--tw-border-opacity, 1)); padding-top:   2.5rem; padding-bottom:   2.5rem; }
-@media (min-width: 768px) { .hist-li { grid-template-columns:   repeat(12, minmax(0, 1fr)); gap:   2rem; }
-}
-/* hist: "InvictusOS Sagaris release" */ .hist-span { position:   absolute; left:   0px; right:   0px; top:   -1px; height:   0.125rem; transform-origin:   left; --tw-bg-opacity:   1; background-color:   rgb(var(--c-ok) / var(--tw-bg-opacity, 1)); }
-/* hist: "InvictusOS Sagaris release" */ .hist-span2 { margin-top:   0.75rem; height:   0.75rem; width:   0.75rem; flex-shrink:   0; border-radius:   9999px; --tw-bg-opacity:   1; background-color:   rgb(var(--c-ok) / var(--tw-bg-opacity, 1)); --tw-ring-offset-shadow:   var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color); --tw-ring-shadow:   var(--tw-ring-inset) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color); box-shadow:   var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000); --tw-ring-color:   rgb(var(--c-ok) / 0.3); }
-/* team: "Creators" */ .team-section { margin-left:   auto; margin-right:   auto; max-width:   80rem; padding-left:   1.25rem; padding-right:   1.25rem; padding-bottom:   6rem; }
-@media (min-width: 768px) { .team-section { padding-bottom:   9rem; }
-}
-/* team: container */ .team-p { margin-top:   1.5rem; font-size:   1.125rem; line-height:   1.75rem; color:   rgb(255 255 255 / 0.75); }
-/* team: "Sayansut Mohapatra" */ .team-ul { margin-top:   4rem; display:   grid; gap:   1rem; }
-@media (min-width: 640px) { .team-ul { grid-template-columns:   repeat(2, minmax(0, 1fr)); }
-}
-@media (min-width: 1024px) { .team-ul { grid-template-columns:   repeat(4, minmax(0, 1fr)); }
-}
-/* team: "Sayansut Mohapatra" */ .team-img { height:   6rem; width:   6rem; border-radius:   9999px; -o-object-fit:   cover; object-fit:   cover; }
-/* dev: "Technical Details" */ .dev-section { --tw-bg-opacity:   1; background-color:   rgb(var(--c-ink) / var(--tw-bg-opacity, 1)); background-image:   radial-gradient(60rem 26rem at 0% 0%,rgba(26,92,255,.22),transparent); padding-top:   6rem; padding-bottom:   6rem; }
-@media (min-width: 768px) { .dev-section { padding-top:   9rem; padding-bottom:   9rem; }
-}
-/* dev: "Technical Details" */ .dev-div { margin-left:   auto; margin-right:   auto; display:   grid; max-width:   80rem; gap:   3.5rem; padding-left:   1.25rem; padding-right:   1.25rem; }
-@media (min-width: 1024px) { .dev-div { grid-template-columns:   repeat(12, minmax(0, 1fr)); }
-}
-/* dev: "InvictusOS is engineered for predi" */ .dev-h2 { font-family:   Sora, system-ui, sans-serif; font-size:   3.75rem; font-weight:   800; line-height:   .95; letter-spacing:   -0.05em; }
-@media (min-width: 768px) { .dev-h2 { font-size:   4.5rem; line-height:   1; }
-}
-/* dev: "Kernel" */ /* dev: "Kernel" */ .dev-div2 { align-self:   flex-start; overflow:   hidden; border-radius:   1.5rem; border-width:   1px; border-color:   rgb(255 255 255 / 0.2); --tw-bg-opacity:   1; background-color:   rgb(var(--c-card) / var(--tw-bg-opacity, 1)); }
-@media (min-width: 1024px) { .dev-div2 { grid-column:   span 7 / span 7; }
-}
-/* dev: "Kernel" */ .dev-dl > :not([hidden]) ~ :not([hidden]) { --tw-divide-y-reverse:   0; border-top-width:   calc(1px * calc(1 - var(--tw-divide-y-reverse))); border-bottom-width:   calc(1px * var(--tw-divide-y-reverse)); border-color:   rgb(255 255 255 / 0.15); }
-/* dev: "Linux 4.x with a lean configuratio" */ .dev-dt { font-family:   JetBrains Mono, ui-monospace, Menlo, Consolas, monospace; font-size:   0.875rem; line-height:   1.25rem; font-weight:   500; --tw-text-opacity:   1; color:   rgb(var(--c-link) / var(--tw-text-opacity, 1)); }
-/* comm: "GitHub" */ .comm-ul { margin-top:   4rem; }
-.comm-ul > :not([hidden]) ~ :not([hidden]) { --tw-divide-y-reverse:   0; border-top-width:   calc(1px * calc(1 - var(--tw-divide-y-reverse))); border-bottom-width:   calc(1px * var(--tw-divide-y-reverse)); border-color:   rgb(255 255 255 / 0.25); }
-.comm-ul { border-top-width:   1px; border-bottom-width:   1px; border-color:   rgb(255 255 255 / 0.25); }
-/* foot: "InvictusOS" */ .foot-footer { overflow:   hidden; border-top-width:   1px; border-color:   rgb(255 255 255 / 0.1); --tw-bg-opacity:   1; background-color:   rgb(var(--c-ink) / var(--tw-bg-opacity, 1)); padding-top:   3.5rem; font-size:   0.875rem; line-height:   1.25rem; }
-/* foot: "InvictusOS" */ .foot-div { margin-left:   auto; margin-right:   auto; max-width:   72rem; padding-left:   1.25rem; padding-right:   1.25rem; }
-/* foot: "InvictusOS" */ .foot-div2 { display:   grid; gap:   2.5rem; }
-@media (min-width: 640px) { .foot-div2 { grid-template-columns:   repeat(2, minmax(0, 1fr)); }
-}
-@media (min-width: 1024px) { .foot-div2 { grid-template-columns:   1.5fr 1fr 1fr 1fr; }
-}
-/* foot: "Switch to Simple Site" */ .foot-p { margin-bottom:   1.5rem; margin-top:   0.5rem; max-width:   26ch; color:   rgb(255 255 255 / 0.75); }
-/* foot: "About" */ .foot-a { display:   inline-flex; min-height:   48px; align-items:   center; border-radius:   9999px; border-width:   1px; border-color:   rgb(255 255 255 / 0.5); padding-left:   1.5rem; padding-right:   1.5rem; font-weight:   500; transition-property:   color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-backdrop-filter; transition-property:   color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter; transition-property:   color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-backdrop-filter; transition-timing-function:   cubic-bezier(0.4, 0, 0.2, 1); transition-duration:   150ms; }
-.foot-a:hover { --tw-bg-opacity:   1; background-color:   rgb(255 255 255 / var(--tw-bg-opacity, 1)); --tw-text-opacity:   1; color:   rgb(var(--c-navy) / var(--tw-text-opacity, 1)); }
-/* foot: "© 2026 InvictusOS - The minimal, l" */ .foot-div3 { margin-top:   2.5rem; display:   flex; flex-wrap:   wrap; align-items:   center; justify-content:   space-between; gap:   0.75rem; border-top-width:   1px; border-color:   rgb(255 255 255 / 0.15); padding-top:   1.5rem; font-family:   JetBrains Mono, ui-monospace, Menlo, Consolas, monospace; font-size:   0.75rem; line-height:   1rem; color:   rgb(255 255 255 / 0.75); }
-/* foot: "Privacy" */ .foot-nav { display:   flex; gap:   0.25rem; }
-/* foot: container */ .foot-p2 { margin-top:   2.5rem; -webkit-user-select:   none; -moz-user-select:   none; user-select:   none; white-space:   nowrap; background-image:   linear-gradient(to bottom, var(--tw-gradient-stops)); --tw-gradient-from:   rgb(255 255 255 / 0.3) var(--tw-gradient-from-position); --tw-gradient-to:   rgb(255 255 255 / 0) var(--tw-gradient-to-position); --tw-gradient-stops:   var(--tw-gradient-from), var(--tw-gradient-to); --tw-gradient-to:   rgb(255 255 255 / 0)  var(--tw-gradient-to-position); --tw-gradient-stops:   var(--tw-gradient-from), rgb(255 255 255 / .12) var(--tw-gradient-via-position), var(--tw-gradient-to); --tw-gradient-to:   rgb(255 255 255 / .04) var(--tw-gradient-to-position); -webkit-background-clip:   text; background-clip:   text; padding-bottom:   1rem; text-align:   center; font-family:   Sora, system-ui, sans-serif; font-size:   min(13vw,13rem); font-weight:   800; line-height:   1; letter-spacing:   -.025em; color:   transparent; }
-/* totop: container */ .totop-svg { position:   absolute; inset:   0px; height:   100%; width:   100%; --tw-rotate:   -90deg; transform:   translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
-/* totop: container */ .totop-svg2 { position:   relative; height:   1.25rem; width:   1.25rem; --tw-rotate:   -90deg; transform:   translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); fill:   none; stroke:   currentColor; stroke-width:   2; stroke-linecap:   round; stroke-linejoin:   round; }
-/* note: "Simple Site Available" */ .note-div { flex:   1 1 0%; padding:   1rem; }
-@media (min-width: 640px) { .note-div { padding:   1.25rem; }
-}
-/* note: "The faster, simpler site is availa" */ .note-h2 { font-size:   15px; font-weight:   700; }
-/* note: "Go to Simple Site" */ .note-p { margin-bottom:   0.75rem; margin-top:   0.375rem; font-size:   13px; line-height:   1.375; color:   rgb(255 255 255 / 0.75); }
-/* note: container */ .note-a { display:   inline-flex; min-height:   48px; align-items:   center; border-radius:   0.75rem; border-width:   1px; border-color:   rgb(255 255 255 / 0.3); padding-left:   1rem; padding-right:   1rem; font-size:   0.875rem; line-height:   1.25rem; font-weight:   500; }
-.note-a:hover { background-color:   rgb(255 255 255 / 0.1); }
-/* note */ .note-button { display:   flex; width:   3rem; align-items:   center; justify-content:   center; border-top-right-radius:   1rem; border-bottom-right-radius:   1rem; border-left-width:   1px; border-color:   rgb(255 255 255 / 0.2); }
-.note-button:hover { background-color:   rgb(255 255 255 / 0.1); }
-/* note */ .note-svg { height:   18px; width:   18px; fill:   none; stroke:   currentColor; stroke-width:   2; stroke-linecap:   round; stroke-linejoin:   round; }
-.more-row { margin-top: 3.5rem; display: flex; justify-content: center; }
-/* ---------- 4. UTILITIES (generated - do not edit by hand) ---------- */
-.sr-only { position:   absolute; width:   1px; height:   1px; padding:   0; margin:   -1px; overflow:   hidden; clip:   rect(0, 0, 0, 0); white-space:   nowrap; border-width:   0; }
-.fixed { position:   fixed; }
-.bottom-5 { bottom:   1.25rem; }
-.bottom-\[88px\] { bottom:   88px; }
-.left-3 { left:   0.75rem; }
-.right-3 { right:   0.75rem; }
-.right-5 { right:   1.25rem; }
-.z-\[56\] { z-index:   56; }
-.z-\[60\] { z-index:   60; }
-.mt-16 { margin-top:   4rem; }
-.mt-auto { margin-top:   auto; }
-.block { display:   block; }
-.flex { display:   flex; }
-.hidden { display:   none; }
-.h-14 { height:   3.5rem; }
-.w-14 { width:   3.5rem; }
-.transform { transform:   translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
-.resize { resize:   both; }
-.items-center { align-items:   center; }
-.justify-center { justify-content:   center; }
-.overflow-x-clip { overflow-x:   clip; }
-.rounded-2xl { border-radius:   1rem; }
-.rounded-full { border-radius:   9999px; }
-.border { border-width:   1px; }
-.border-white\/20 { border-color:   rgb(255 255 255 / 0.2); }
-.bg-black\/95 { background-color:   rgb(0 0 0 / 0.95); }
-.bg-indigo { --tw-bg-opacity:   1; background-color:   rgb(var(--c-indigo) / var(--tw-bg-opacity, 1)); }
-.bg-ink\/90 { background-color:   rgb(var(--c-ink) / 0.9); }
-.bg-page { background-image:   linear-gradient(135deg, rgb(var(--c-indigo)) 0%, rgb(var(--c-mid)) 45%, rgb(var(--c-teal)) 100%); }
-.bg-fixed { background-attachment:   fixed; }
-.stroke-link { stroke:   rgb(var(--c-link) / 1); }
-.stroke-white\/20 { stroke:   rgb(255 255 255 / 0.2); }
-.text-white { --tw-text-opacity:   1; color:   rgb(255 255 255 / var(--tw-text-opacity, 1)); }
-.text-white\/75 { color:   rgb(255 255 255 / 0.75); }
-.text-white\/80 { color:   rgb(255 255 255 / 0.8); }
-.shadow-2xl { --tw-shadow:   0 25px 50px -12px rgb(0 0 0 / 0.25); --tw-shadow-colored:   0 25px 50px -12px var(--tw-shadow-color); box-shadow:   var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow); }
-.ring { --tw-ring-offset-shadow:   var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color); --tw-ring-shadow:   var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color); box-shadow:   var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000); }
-.backdrop-blur { --tw-backdrop-blur:   blur(8px); -webkit-backdrop-filter:   var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia); backdrop-filter:   var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia); }
-.\[animation-delay\:-8s\] { animation-delay:   -8s; }
-.\[animation-delay\:135ms\2c 1585ms\] { animation-delay:   135ms,1585ms; }
-.\[animation-delay\:190ms\2c 1670ms\] { animation-delay:   190ms,1670ms; }
-.\[animation-delay\:245ms\2c 1755ms\] { animation-delay:   245ms,1755ms; }
-.\[animation-delay\:300ms\2c 1840ms\] { animation-delay:   300ms,1840ms; }
-.\[animation-delay\:355ms\2c 1925ms\] { animation-delay:   355ms,1925ms; }
-.\[animation-delay\:410ms\2c 2010ms\] { animation-delay:   410ms,2010ms; }
-.\[animation-delay\:465ms\2c 2095ms\] { animation-delay:   465ms,2095ms; }
-.\[animation-delay\:520ms\2c 2180ms\] { animation-delay:   520ms,2180ms; }
-.\[animation-delay\:575ms\2c 2265ms\] { animation-delay:   575ms,2265ms; }
-.\[animation-delay\:80ms\2c 1500ms\] { animation-delay:   80ms,1500ms; }
-
-/* ---------- 5. EXTRAS ---------- */
-
-/* "Animations" switch OFF: stop every animation and transition */
-
-html[data-motion="off"] *,
-html[data-motion="off"] *::before,
-html[data-motion="off"] *::after {
-  animation: none !important;
-  transition: none !important;
-  scroll-behavior: auto !important;
-}
-
-/* Hero wordmark: white letters, rise in, then one blue light sweep.
-   Each letter has its own delay (set in the HTML). */
-
-.ltr {
-  background-image:
-    linear-gradient(105deg, transparent 38%, rgb(var(--c-link)) 50%, transparent 62%),
-    linear-gradient(#fff, #fff);
-  background-size: 300% 100%, 100% 100%;
-  background-position: 150% 0, 0 0;
-}
-
-@keyframes ltr-in {
-  from {
-    opacity: 0;
-    transform: translateY(.35em);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes sheen  {
-  from {
-    background-position: 150% 0, 0 0;
-  }
-
-  to {
-    background-position: -50% 0, 0 0;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .ltr {
-    /* longhands only, so each letter keeps its own start time from the HTML */
-    animation-name: ltr-in, sheen;
-    animation-duration: .9s, .95s;
-    animation-timing-function: cubic-bezier(.2,.8,.2,1), ease-out;
-    animation-fill-mode: both, both;
-  }
-}
-
-/* System requirements: ticks draw in one after another (JS adds .arm / .on) */
-
-.arm .rq {
-  opacity: .4;
-  transition: opacity .45s ease var(--d, 0ms);
-}
-
-.arm .rq.on {
-  opacity: 1;
-}
-
-.arm .rq svg {
-  stroke-dasharray: 24;
-  stroke-dashoffset: 24;
-  transition: stroke-dashoffset .5s ease var(--d, 0ms);
-}
-
-.arm .rq.on svg {
-  stroke-dashoffset: 0;
-}
-
-/* Brand-blue text selection */
-
-/* Very thin, minimal scrollbar (2px line, no track) */
-
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(255,255,255,.28);
-  border: 2px solid transparent;
-  background-clip: padding-box;
-  border-radius: 999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255,255,255,.55);
-  background-clip: padding-box;
-}
-
-@supports not selector(::-webkit-scrollbar) {
-  html {
-    scrollbar-width: thin;
-    scrollbar-color: rgba(255,255,255,.3) transparent;
-  }
-}
-
-::-moz-selection {
-  background: rgb(var(--c-brand));
-  color: #fff;
-}
-
-::selection {
-  background: rgb(var(--c-brand));
-  color: #fff;
-}
-
-/* Phone menu: the burger's bars morph into an X, the panel eases in */
-
-.burger-bar {
-  position: absolute;
-  left: 50%;
-  width: 20px;
-  height: 2px;
-  margin-left: -10px;
-  border-radius: 2px;
-  background: #fff;
-  transition: transform .25s ease, opacity .2s ease;
-}
-
-.burger-bar:nth-child(1) {
-  top: 15px;
-}
-
-.burger-bar:nth-child(2) {
-  top: 22px;
-}
-
-.burger-bar:nth-child(3) {
-  top: 29px;
-}
-
-.burger[aria-expanded="true"] .burger-bar:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
-}
-
-.burger[aria-expanded="true"] .burger-bar:nth-child(2) {
-  opacity: 0;
-}
-
-.burger[aria-expanded="true"] .burger-bar:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
-}
-
-.mnav[hidden] {
-  display: none;
-}
-
-@keyframes mnav-in {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .mnav:not([hidden]) {
-    animation: mnav-in .25s ease-out;
-  }
-}
-
-/* Social-link rows: the arrow turns straight when the row is hovered */
-
-.link-row:hover .link-row-arrow {
-  --tw-rotate: 0deg;
-}
-
-/* Glow drift (hero) + pulsing ring (FAQ button) */
-
-@keyframes drift {
-  0%, 100% {
-    transform: translate3d(0,0,0) scale(1);
-  }
-
-  50% {
-    transform: translate3d(40px,-30px,0) scale(1.12);
-  }
-}
-
-@keyframes ring {
-  0% {
-    transform: scale(.92);
-    opacity: .7;
-  }
-
-  100% {
-    transform: scale(1.1);
-    opacity: 0;
-  }
-}
-
-.hover\:bg-brand:hover {
-  --tw-bg-opacity:   1;
-  background-color:   rgb(var(--c-brand) / var(--tw-bg-opacity, 1));
-}
-
-@media (min-width: 640px) {
-  .sm\:bottom-\[88px\] {
-    bottom:   88px;
-  }
-
-  .sm\:left-auto {
-    left:   auto;
-  }
-
-  .sm\:right-5 {
-    right:   1.25rem;
-  }
-
-  .sm\:max-w-\[520px\] {
-    max-width:   520px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .lg\:col-span-5 {
-    grid-column:   span 5 / span 5;
-  }
-
-  .lg\:col-span-6 {
-    grid-column:   span 6 / span 6;
-  }
-}
-
-.\[\&\[hidden\]\]\:hidden[hidden] {
-  display:   none;
-}
-
-</style>
+<!--[if lt IE 9]><script>(function(){var t="abbr article aside figure footer header main nav picture section source".split(" "),i=t.length;while(i--){document.createElement(t[i]);}document.documentElement.className+=" no-flex-gap";})();</script><![endif]-->
+<!--[if lte IE 6]><style>.mnav{display:none}</style><![endif]-->
+<link rel="stylesheet" href="style.css">
+<!--[if lt IE 9]><style>
+.p-home .spec-nav { display: none; }
+.p-home .hero-grid:after, .p-home .req-grid:after, .p-home .more-grid:after, .p-home .history-row:after, .p-home .spec-row:after { content: ""; display: block; clear: both; }
+.p-home .stat-cell { float: left; width: 50%; min-height: 140px; }
+.p-home .team-ul li { display: inline-block; vertical-align: top; width: 45%; margin: 0 4% 16px 0; }
+.p-home .footer-grid > div, .p-home .footer-grid > nav { display: inline-block; vertical-align: top; width: 45%; margin: 0 4% 40px 0; }
+.p-home .spec-name { float: left; width: 144px; }
+.p-home .spec-val { margin-left: 168px; }
+.p-home .card-grid li { display: inline-block; vertical-align: top; width: 30%; margin: 0 2.5% 20px 0; }
+.p-home .history-title { float: left; width: 38%; margin-right: 4%; }
+.p-home .history-text { float: left; width: 58%; }
+.p-home .stat-cell { width: 25%; }
+.p-home .team-ul li { width: 22%; margin: 0 2% 16px 0; }
+.p-home .footer-grid > div { width: 27%; margin: 0 3% 40px 0; }
+.p-home .footer-grid > nav { width: 17%; margin: 0 3% 40px 0; }
+.p-home .hero-copy { float: left; width: 46%; margin-right: 4%; }
+.p-home .hero-figure { float: left; width: 50%; }
+.p-home .req-card { float: left; width: 49%; }
+.p-home .req-min { margin-right: 2%; }
+.p-home .dev-head { float: left; width: 38%; margin-right: 4%; }
+.p-home .spec-wrap { float: left; width: 58%; }
+</style><![endif]-->
+<!--[if lt IE 8]><style>
+.p-home .hero-grid, .p-home .req-grid, .p-home .more-grid, .p-home .history-row, .p-home .spec-row { zoom: 1; }
+.p-home .card-grid li, .p-home .team-ul li, .p-home .footer-grid div, .p-home .stat-cell { display: inline; zoom: 1; }
+.p-home .hero-copy, .p-home .dev-head, .p-home .history-title, .p-home .req-min { display: inline; }
+.p-home .stat-cell { width: 20%; }
+.p-home .req-card { width: 40%; }
+</style><![endif]-->
 </head>
-<body class="page-body">
-  <!-- ======== BACKGROUND LAYERS (hue shift, graph, film grain) ======== -->
-  <div id="tint" class="layer-div" aria-hidden="true">
-  </div>
-  <div class="layer-div2" aria-hidden="true">
-  </div>
-  <div class="layer-div3" aria-hidden="true">
-  </div> <a href="#main" class="layer-a">Skip to content</a> <svg class="layer-svg" width="0" height="0" aria-hidden="true" focusable="false"><defs> <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></symbol> <symbol id="i-ar" viewBox="0 0 24 24"><path d="M5 12h14m-6-6l6 6-6 6"/></symbol> <symbol id="i-ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol> <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol> <symbol id="i-m" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol></defs></svg>
-  <!-- ======== HEADER / NAVIGATION ======== -->
-  <header class="head-header">
-    <div class="head-div">
-      <a href="#top" class="brand-link" aria-label="InvictusOS home"><img src="assets/logo.svg" alt="" width="38" height="32" class="head-img">InvictusOS</a>
+<body>
+  <div class="grid-lines" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <a href="#main" class="skip">Skip to Content</a>
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+    <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></symbol>
+    <symbol id="i-ar" viewBox="0 0 24 24"><path d="M5 12h14m-6-6l6 6-6 6"/></symbol>
+    <symbol id="i-ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></symbol>
+  </defs></svg>
 
-      <!-- Desktop navigation (hidden on phones) -->
-      <nav aria-label="Primary" class="head-nav">
+  <!-- ======== HEADER / NAVIGATION ======== -->
+  <header class="site-header">
+    <div class="header-row">
+      <a href="#top" class="brand-link" aria-label="InvictusOS home"><img src="assets/logo.svg" alt="" width="38" height="32" class="logo">InvictusOS</a>
+      <nav aria-label="Primary" class="nav">
         <a href="#requirements" class="nav-link">Requirements</a>
         <a href="#features" class="nav-link">Features</a>
         <a href="/installation" class="nav-link">Installation</a>
         <a href="/faq" class="nav-link">FAQ</a>
       </nav>
-      <button type="button" role="switch" aria-checked="true" data-motion-switch class="group head-button"><span class="head-span">Animations</span><span aria-hidden="true" class="head-span2"><span class="head-span3"></span></span></button>
-      <a href="/download" class="head-a">Download</a>
-
-      <!-- Phone menu button (the three bars turn into an X when open) -->
+      <a href="/download" class="header-download">Download</a>
       <button id="burger" type="button" class="burger" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span class="burger-bar"></span><span class="burger-bar"></span><span class="burger-bar"></span></button>
     </div>
-
-    <!-- Phone menu panel -->
     <div id="mnav" class="mnav" hidden>
       <nav aria-label="Mobile" class="mnav-links">
-        <a href="#requirements" class="mnav-link">Requirements<svg class="icon-sm" aria-hidden="true"><use href="#i-ar"/></svg></a>
-        <a href="#features" class="mnav-link">Features<svg class="icon-sm" aria-hidden="true"><use href="#i-ar"/></svg></a>
-        <a href="/installation" class="mnav-link">Installation<svg class="icon-sm" aria-hidden="true"><use href="#i-ar"/></svg></a>
-        <a href="/faq" class="mnav-link">FAQ<svg class="icon-sm" aria-hidden="true"><use href="#i-ar"/></svg></a>
+        <a href="#requirements" class="mnav-link">Requirements<svg class="icon-sm" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></a>
+        <a href="#features" class="mnav-link">Features<svg class="icon-sm" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></a>
+        <a href="/installation" class="mnav-link">Installation<svg class="icon-sm" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></a>
+        <a href="/faq" class="mnav-link">FAQ<svg class="icon-sm" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></a>
       </nav>
       <div class="mnav-actions">
         <a href="/download" class="mnav-download">Download</a>
-        <button type="button" role="switch" aria-checked="true" data-motion-switch class="group mnav-switch"><span>Animations</span><span aria-hidden="true" class="head-span2"><span class="head-span3"></span></span></button>
       </div>
     </div>
   </header>
-  <main id="main" class="overflow-x-clip">
+  <main id="main" tabindex="-1">
   <!-- ======== HERO ======== -->
-  <section id="top" aria-labelledby="hero-h" class="hero-section"> <span aria-hidden="true" class="hero-span"></span> <span aria-hidden="true" class="[animation-delay:-8s] hero-span2"></span>
-      <h1 id="hero-h" class="hero-h1"><span class="sr-only">InvictusOS</span><span aria-hidden="true"><span class="ltr [animation-delay:80ms,1500ms] hero-span3">I</span><span class="ltr [animation-delay:135ms,1585ms] hero-span3">n</span><span class="ltr [animation-delay:190ms,1670ms] hero-span3">v</span><span class="ltr [animation-delay:245ms,1755ms] hero-span3">i</span><span class="ltr [animation-delay:300ms,1840ms] hero-span3">c</span><span class="ltr [animation-delay:355ms,1925ms] hero-span3">t</span><span class="ltr [animation-delay:410ms,2010ms] hero-span3">u</span><span class="ltr [animation-delay:465ms,2095ms] hero-span3">s</span><span class="ltr [animation-delay:520ms,2180ms] hero-span3">O</span><span class="ltr [animation-delay:575ms,2265ms] hero-span3">S</span></span>
-      </h1>
-      <div class="hero-div">
-        <div class="lg:col-span-6"> <img src="assets/logo.svg" alt="" width="77" height="64" class="hero-img">
-          <p class="hero-p">Lightweight | Fast | Reliable</p>
-          <p class="hero-p2">A minimal operating system that keeps old machines alive.</p>
-          <div class="hero-div2"> <a href="download.html" class="hero-a"><svg class="icon-sm" aria-hidden="true"><use href="#i-dl"/></svg>Download</a> <a href="#about" class="hero-a2">Learn more <svg class="icon-md" aria-hidden="true"><use href="#i-ar"/></svg></a>
-          </div>
-        </div>
-        <figure id="hfig" class="hero-figure"><span aria-hidden="true" class="hero-span4"></span><span aria-hidden="true" class="hero-span5"></span><span aria-hidden="true" class="hero-span6"></span><span aria-hidden="true" class="hero-span7"></span><span aria-hidden="true" class="hero-span8"></span><span aria-hidden="true" class="hero-span9"></span><img src="assets/hero-placeholder.svg" width="1200" height="675" fetchpriority="high" alt="Hero image placeholder" class="hero-img2">
-        </figure>
+  <section id="top" aria-labelledby="hero-h" class="hero"><span aria-hidden="true" class="glow glow-blue"></span><span aria-hidden="true" class="glow glow-teal"></span>
+    <h1 id="hero-h" class="hero-title">InvictusOS</h1>
+    <div class="hero-grid">
+      <div class="hero-copy"><img src="assets/logo.svg" alt="" width="77" height="64" class="hero-logo">
+        <p class="hero-tag">Lightweight | Fast | Reliable</p>
+        <p class="hero-lead">A minimal operating system that keeps old machines alive.</p>
+        <div class="hero-actions"><a href="/download" class="btn btn-primary"><svg class="icon-sm" aria-hidden="true"><use href="#i-dl" xlink:href="#i-dl"/></svg>Download</a><a href="#about" class="btn btn-outline">Learn More <svg class="icon-md" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></a></div>
       </div>
-    </section>
-  <!-- ======== QUICK LINKS BAR (sticks to the bottom of the first screen) ======== -->
-  <nav aria-label="Quick links" class="quick-nav"><span class="quick-span">Quick links</span><a href="#about" class="quick-chip">About</a><a href="#requirements" class="quick-chip">System Requirements</a><a href="#features" class="quick-chip">Features</a><a href="#history" class="quick-chip">History</a><a href="#creators" class="quick-chip">Creators</a><a href="#community" class="quick-chip">Community &amp; Support</a><a href="/installation" class="quick-chip">Installation Guide</a><a href="/faq" class="quick-chip">FAQ</a>
-    </nav>
+      <figure class="hero-figure"><picture><!--[if IE 9]><video style="display:none"><![endif]--><source srcset="assets/desktop.webp" type="image/webp"><!--[if IE 9]></video><![endif]--><img src="assets/desktop.png" width="803" height="604" fetchpriority="high" decoding="async" alt="The InvictusOS desktop with a cloudy sky wallpaper, a top panel and an app dock" class="hero-image"></picture></figure>
+    </div>
+  </section>
   <!-- ======== ABOUT ======== -->
-  <section id="about" aria-labelledby="about-h" class="section-wrap"> 
-      <h2 id="about-h" class="section-title">What is InvictusOS</h2>
-      <p id="scrub" class="about-p">We built InvictusOS for a simple reason: Modern operating systems are too bloated to run on old computers. We wanted to revive the old computers so that they can perform atleast basic tasks instead of ending up as e-waste. Our goal was to stay as fast and responsive as possible to deliver a efficient user experience.</p>
-      <dl class="about-dl">
-        <div class="stat-cell">
-          <dt class="about-dt">Minimum RAM required</dt>
-          <dd class="stat-value"><span data-count="512">512</span>MB</dd>
-        </div>
-        <div class="stat-cell">
-          <dt class="about-dt">Min. Disk Space required</dt>
-          <dd class="stat-value"><span data-count="5">5</span>GB</dd>
-        </div>
-        <div class="stat-cell">
-          <dt class="about-dt">Min. Processor required</dt>
-          <dd class="stat-value"><span data-count="900">900</span>MHz</dd>
-        </div>
-        <div class="stat-cell">
-          <dt class="about-dt">GPU Required</dt>
-          <dd class="about-dd">NO</dd>
-        </div>
-      </dl>
-    </section>
+  <section id="about" aria-labelledby="about-h" class="section-wrap">
+    <h2 id="about-h" class="section-title">What Is InvictusOS</h2>
+    <p class="about-p">We built InvictusOS for a simple reason: Modern operating systems are too bloated to run on old computers. We wanted to revive the old computers so that they can perform at least basic tasks instead of ending up as e-waste. Our goal was to stay as fast and responsive as possible to deliver an efficient user experience.</p>
+    <dl class="stats">
+      <div class="stat-cell"><dt class="stat-label">Minimum RAM Required</dt><dd class="stat-value">512<span class="unit">&nbsp;MB</span></dd></div>
+      <div class="stat-cell"><dt class="stat-label">Min. Disk Space Required</dt><dd class="stat-value">5<span class="unit">&nbsp;GB</span></dd></div>
+      <div class="stat-cell"><dt class="stat-label">Min. Processor Required</dt><dd class="stat-value">900<span class="unit">&nbsp;MHz</span></dd></div>
+      <div class="stat-cell"><dt class="stat-label">GPU Required</dt><dd class="stat-value stat-no">NO</dd></div>
+    </dl>
+  </section>
   <!-- ======== SYSTEM REQUIREMENTS ======== -->
-  <section id="requirements" aria-labelledby="req-h" class="req-section">
-      <div class="req-div">
-        <h2 id="req-h" class="section-title">Runs on nearly anything.</h2>
-        <div class="req-div2">
-          <section aria-labelledby="min-h" class="req-section2">
-            <h3 id="min-h" class="req-h3">Minimum</h3>
-            <ul class="req-ul">
-              <li class="rq req-row"><svg class="icon-tick" aria-hidden="true"><use href="#i-ck"/></svg>900 MHz Processor (Pentium III / Atom)</li>
-              <li class="rq req-row"><svg class="icon-tick" aria-hidden="true"><use href="#i-ck"/></svg>512 MB RAM</li>
-              <li class="rq req-row"><svg class="icon-tick" aria-hidden="true"><use href="#i-ck"/></svg>5 GB Free Disk Space</li>
-              <li class="rq req-row"><svg class="icon-tick" aria-hidden="true"><use href="#i-ck"/></svg>No GPU required</li>
-              <li class="rq req-row"><svg class="icon-tick" aria-hidden="true"><use href="#i-ck"/></svg>512×300 Display</li>
-            </ul>
-          </section>
-          <section aria-labelledby="rec-h" class="req-section3">
-            <h3 id="rec-h" class="req-h3">Recommended</h3>
-            <ul class="req-ul2">
-              <li class="rq req-row"><svg class="icon-tick" aria-hidden="true"><use href="#i-ck"/></svg>1 GHz Processor</li>
-              <li class="rq req-row"><svg class="icon-tick" aria-hidden="true"><use href="#i-ck"/></svg>1 GB RAM</li>
-              <li class="rq req-row"><svg class="icon-tick" aria-hidden="true"><use href="#i-ck"/></svg>15 GB Disk Space</li>
-              <li class="rq req-row"><svg class="icon-tick" aria-hidden="true"><use href="#i-ck"/></svg>No GPU required</li>
-              <li class="rq req-row"><svg class="icon-tick" aria-hidden="true"><use href="#i-ck"/></svg>1024×600 Display</li>
-            </ul>
-          </section>
-        </div>
-      </div>
-    </section>
-
-      <!-- ======== MORE ======== -->
-  <section id="developers" aria-labelledby="dev-h" class="dev-section">
-      <div class="dev-div">
-        <header class="lg:col-span-5">
-          <h2 id="dev-h" class="dev-h2">More about the OS</h2>
-          <p class="team-p">We have designed InvictusOS to be as light as possible, with minimal background processes. It just has the essentials to keep it usable, including some other apps that might be useful for our users.</p>
-        </header>
-        <div class="dev-div2">
-          <dl class="dev-dl">
-            <div class="spec-row">
-              <dt class="dev-dt">Kernel</dt>
-              <dd class="text-white/80">Linux 4.x with a lean configuration tuned for low-memory systems</dd>
-            </div>
-            <div class="spec-row">
-              <dt class="dev-dt">Architecture</dt>
-              <dd class="text-white/80">32-bit x86 builds, legacy-friendly boot options</dd>
-            </div>
-            <div class="spec-row">
-              <dt class="dev-dt">Desktop</dt>
-              <dd class="text-white/80">Lightweight environment with minimal background services</dd>
-            </div>
-            <div class="spec-row">
-              <dt class="dev-dt">Updates</dt>
-              <dd class="text-white/80">Image-based release model with predictable point updates</dd>
-            </div>
-          </dl>
-        </div>
-      </div>
-    </section>
-  <!-- ======== FEATURES ======== -->
-  <section id="features" aria-labelledby="feat-h" class="section-wrap">
-      <h2 id="feat-h" class="section-title">What's in &amp; what's coming.</h2>
-      <p class="feat-p">InvictusOS is currently being actively developed and it keeps getting better and better.</p>
-      <ul class="feat-ul">
-        <li>
-          <article data-speed="30" class="group feature-card"><span aria-hidden="true" class="feature-glyph">iv</span><span class="pill-ok">Available</span>
-            <h3 class="feature-title">Lightweight Desktop</h3>
-            <p class="text-white/75">A minimal desktop environment with low background CPU and memory usage, tuned for older hardware.</p>
-          </article>
-        </li>
-        <li>
-          <article data-speed="70" class="group feature-card"><span aria-hidden="true" class="feature-glyph">32</span><span class="pill-ok">Available</span>
-            <h3 class="feature-title">Sagaris 32-bit x86 Support</h3>
-            <p class="text-white/75">Full support for legacy 32-bit machines.</p>
-          </article>
-        </li>
-        <li>
-          <article data-speed="110" class="group feat-article"><span aria-hidden="true" class="feature-glyph">x64</span><span class="feat-span">Upcoming</span>
-            <h3 class="feature-title">XIPHOS release</h3>
-            <p class="text-white/75">A 64-bit edition for low-end machines that can still benefit from InvictusOS.</p>
-          </article>
-        </li>
-        <li>
-          <article data-speed="110" class="group feat-article"><span aria-hidden="true" class="feature-glyph">⇩</span><span class="feat-span">Upcoming</span>
-            <h3 class="feature-title">Graphical Installer for XIPHOS</h3>
-            <p class="text-white/75">A 64-bit edition for low-end machines that can still benefit from InvictusOS.</p>
-          </article>
-        </li>
-       <li>
-          <article data-speed="110" class="group feat-article"><span aria-hidden="true" class="feature-glyph">⚙</span><span class="feat-span">Upcoming</span>
-            <h3 class="feature-title">Settings and Factory Reset</h3>
-            <p class="text-white/75">A settings and factory reset menu for InvictusOS XIPHOS</p>
-          </article>
-        </li>
-        <li>
-          <article data-speed="110" class="group feat-article"><span aria-hidden="true" class="feature-glyph">⚙</span><span class="feat-span">Upcoming</span>
-            <h3 class="feature-title">Custom Linux Kernel</h3>
-            <p class="text-white/75">A settings and factory reset menu for InvictusOS XIPHOS</p>
-          </article>
-        </li> 
-      </ul>
-          <div class="more-row">
-        <a href="/features" class="hero-a">Explore more features<svg class="icon-md" aria-hidden="true"><use href="#i-ar"/></svg></a>
-      </div>
-    </section>
-  <!-- ======== FAQ BAND ======== -->
-  <aside id="faq" aria-labelledby="faq-h" class="faq-aside">
-      <div class="faq-div">
-        <div>
-          <h2 id="faq-h" class="faq-h2">Have any questions?</h2>
-          <p class="faq-p">Find answers to questions about installation, compatibility, and more.</p>
-        </div>
-        <div class="faq-div2"><span aria-hidden="true" class="faq-span"></span><span aria-hidden="true" class="faq-span2"></span> <a href="/faq" class="group faq-a">Browse the FAQ<svg class="faq-svg" aria-hidden="true"><use href="#i-ar"/></svg></a>
-        </div>
-      </div>
-    </aside>
-  <!-- ======== HISTORY ======== -->
-  <section id="history" aria-labelledby="hist-h" class="section-wrap">
-      <h2 id="hist-h" class="section-title">From experiment to daily driver</h2>
-      <p class="hist-p">IDEA ---&gt; EXECUTION</p>
-      <ol class="mt-16">
-        <li class="history-row"><span data-bar class="history-bar" aria-hidden="true"></span>
-          <h3 class="history-title"><span aria-hidden="true" class="history-dot"></span>Origins</h3>
-          <p class="hist-p2">We, a group of teens, started building this OS as an experiment to try to revive an old laptop. This then turned into a project which we are actively working on. </p>
-        </li>
-        <li class="history-row"><span data-bar class="history-bar" aria-hidden="true"></span>
-          <h3 class="history-title"><span aria-hidden="true" class="history-dot"></span>Continuous development</h3>
-          <p class="hist-p2">Over time, through trials, errors and testing, the first version focused on speed and compatibility was built.</p>
-        </li>
-        <li class="hist-li"><span data-bar class="hist-span" aria-hidden="true"></span>
-          <h3 class="history-title"><span aria-hidden="true" class="hist-span2"></span>InvictusOS Sagaris release</h3>
-          <p class="hist-p2">The current Sagaris release marks the first version of InvictusOS. It brings together all our work into a single build, and this is just the first step for what we have planned.</p>
-        </li>
-      </ol>
-    </section>
-  <!-- ======== CREATORS ======== -->
-  <section id="creators" aria-labelledby="cre-h" class="team-section">
-      <h2 id="cre-h" class="section-title">The Creators</h2>
-      <p class="team-p">We are a group of students working on InvictusOS, an open-source operating system to keep older systems alive</p>
-      <ul class="team-ul">
-        <li>
-          <a href="https://memphims.neocities.org"> <article class="group team-card"><span class="avatar-ring"><img src="assets/sayansut.png" width="96" height="96" loading="lazy" alt="Portrait of Sayansut Mohapatra" class="team-img"></span>
-            <div class="mt-auto">
-              <h3 class="team-name">Sayansut Mohapatra</h3>
-              <p class="team-role">Software Architect</p>
-            </div> 
-          </article></a>
-        </li>
-        <li>
-          <article class="group team-card"><span class="avatar-ring"><img src="assets/shreyans.png" width="96" height="96" loading="lazy" alt="Portrait of Shreyans Das" class="team-img"></span>
-            <div class="mt-auto">
-              <h3 class="team-name">Shreyans Das</h3>
-              <p class="team-role">Creative Director</p>
-            </div>
-          </article>
-        </li>
-        <li>
-          <a href= "https://my-project-nine-green.vercel.app/"><article class="group team-card"><span class="avatar-ring"><img src="assets/aarush.png" width="96" height="96" loading="lazy" alt="Portrait of Aarush Maharana" class="team-img"></span>
-            <div class="mt-auto">
-              <h3 class="team-name">Aarush Maharana</h3>
-              <p class="team-role">QA Architect</p>
-            </div>
-          </article> </a>
-        </li>
-        <li>
-         <a href="https://gauravmohapatra.neocities.org"><article class="group team-card"><span class="avatar-ring"><img src="assets/gaurav.png" width="96" height="96" loading="lazy" alt="Portrait of Gaurav Mohapatra" class="team-img"></span>
-            <div class="mt-auto">
-              <h3 class="team-name">Gaurav Mohapatra</h3>
-              <p class="team-role">Head of Marketing</p>
-            </div>
-          </article></a>
-        </li>
-         <li>
-          <article class="group team-card"><span class="avatar-ring"><img src="assets/kmk.png" width="96" height="96" loading="lazy" alt="Portrait of KM Karthikeyan" class="team-img"></span>
-            <div class="mt-auto">
-              <h3 class="team-name">KM Karthikeyan</h3>
-              <p class="team-role">Webmaster and Content QA (Part-Time)</p>
-            </div>
-          </article>
-        </li>
-      </ul>
-    </section>
-  <!-- ======== COMMUNITY ======== -->
-  <section id="community" aria-labelledby="com-h" class="section-wrap">
-      <h2 id="com-h" class="section-title">Join the community</h2>
-      <p class="team-p">Stay connected with the project.</p>
-      <ul class="comm-ul">
-        <li><a href="https://github.com/Invictus-Project" target="_blank" rel="noopener noreferrer" class="link-row">GitHub<span class="sr-only"> (opens in a new tab)</span><svg class="link-row-arrow" aria-hidden="true"><use href="#i-ar"/></svg></a>
-        </li>
-        <li><a href="http://discord.gg/uG72zNaagW" target="_blank" rel="noopener noreferrer" class="link-row">Discord<span class="sr-only"> (opens in a new tab)</span><svg class="link-row-arrow" aria-hidden="true"><use href="#i-ar"/></svg></a>
-        </li>
-        <li><a href="https://x.com/OsInvictus82350" target="_blank" rel="noopener noreferrer" class="link-row">Twitter / X<span class="sr-only"> (opens in a new tab)</span><svg class="link-row-arrow" aria-hidden="true"><use href="#i-ar"/></svg></a>
-        </li>
-        <li><a href="https://www.youtube.com/@InvictusOS" target="_blank" rel="noopener noreferrer" class="link-row">YouTube<span class="sr-only"> (opens in a new tab)</span><svg class="link-row-arrow" aria-hidden="true"><use href="#i-ar"/></svg></a>
-        </li>
-        <li><a href="https://www.instagram.com/invictusos_/?hl=en" target="_blank" rel="noopener noreferrer" class="link-row">Instagram<span class="sr-only"> (opens in a new tab)</span><svg class="link-row-arrow" aria-hidden="true"><use href="#i-ar"/></svg></a>
-        </li>
-      </ul>
-    </section>
-  </main>
-  <!-- ======== FOOTER ======== -->
-  <footer class="foot-footer">
-    <div class="foot-div">
-      <div class="foot-div2">
-        <div><a href="#top" class="brand-link"><img src="assets/logo.svg" alt="" width="38" height="32" class="head-img">InvictusOS</a>
-          <p class="foot-p">A minimal operating system built to keep old machines alive.</p> <a href="simple.html" class="foot-a">Switch to Simple Site</a>
-        </div>
-        <nav aria-label="About">
-          <p class="foot-heading">About</p>
-          <ul>
-            <li><a href="#about"  class="foot-link">About</a>
-            </li>
-            <li><a href="#features"  class="foot-link">Features</a>
-            </li>
-            <li><a href="#requirements"  class="foot-link">Requirements</a>
-            </li>
-            <li><a href="/download"  class="foot-link">Download</a>
-            </li>
-            <li><a href="#history"  class="foot-link">History</a>
-            </li>
+  <section id="requirements" aria-labelledby="req-h" class="requirements">
+    <div class="requirements-inner">
+      <h2 id="req-h" class="section-title">Runs on Nearly Anything.</h2>
+      <div class="req-grid">
+        <section aria-labelledby="min-h" class="req-card req-min">
+          <h3 id="min-h" class="req-title">Minimum</h3>
+          <ul class="req-list">
+            <li class="rq req-row"><svg class="icon-tick" aria-hidden="true"><use href="#i-ck" xlink:href="#i-ck"/></svg>900 MHz Processor (Pentium III / Atom)</li>
+            <li class="rq req-row"><svg class="icon-tick" aria-hidden="true"><use href="#i-ck" xlink:href="#i-ck"/></svg>512 MB RAM</li>
+            <li class="rq req-row"><svg class="icon-tick" aria-hidden="true"><use href="#i-ck" xlink:href="#i-ck"/></svg>5 GB Free Disk Space</li>
+            <li class="rq req-row"><svg class="icon-tick" aria-hidden="true"><use href="#i-ck" xlink:href="#i-ck"/></svg>No GPU Required</li>
+            <li class="rq req-row"><svg class="icon-tick" aria-hidden="true"><use href="#i-ck" xlink:href="#i-ck"/></svg>640×480 (VGA) Display</li>
           </ul>
-        </nav>
-        <nav aria-label="Resources">
-          <p class="foot-heading">Resources</p>
-          <ul>
-            <li><a href="/installation"  class="foot-link">Installation</a>
-            </li>
-            <li><a href="/faq"  class="foot-link">FAQ</a>
-            </li>
+        </section>
+        <section aria-labelledby="rec-h" class="req-card req-rec">
+          <h3 id="rec-h" class="req-title">Recommended</h3>
+          <ul class="req-list">
+            <li class="rq req-row"><svg class="icon-tick" aria-hidden="true"><use href="#i-ck" xlink:href="#i-ck"/></svg>1 GHz Processor</li>
+            <li class="rq req-row"><svg class="icon-tick" aria-hidden="true"><use href="#i-ck" xlink:href="#i-ck"/></svg>1 GB RAM</li>
+            <li class="rq req-row"><svg class="icon-tick" aria-hidden="true"><use href="#i-ck" xlink:href="#i-ck"/></svg>15 GB Disk Space</li>
+            <li class="rq req-row"><svg class="icon-tick" aria-hidden="true"><use href="#i-ck" xlink:href="#i-ck"/></svg>No GPU Required</li>
+            <li class="rq req-row"><svg class="icon-tick" aria-hidden="true"><use href="#i-ck" xlink:href="#i-ck"/></svg>1024×600 Display</li>
           </ul>
-        </nav>
-        <nav aria-label="Community">
-          <p class="foot-heading">Community</p>
-          <ul>
-            <li><a href="https://github.com/Invictus-Project" target="_blank" rel="noopener noreferrer" class="foot-link">GitHub</a>
-            </li>
-            <li><a href="http://discord.gg/uG72zNaagW" target="_blank" rel="noopener noreferrer" class="foot-link">Discord</a>
-            </li>
-            <li><a href="https://x.com/OsInvictus82350" target="_blank" rel="noopener noreferrer" class="foot-link">Twitter / X</a>
-            </li>
-            <li><a href="https://www.youtube.com/@InvictusOS" target="_blank" rel="noopener noreferrer" class="foot-link">YouTube</a>
-            </li>
-            <li><a href="https://www.instagram.com/invictusos_/?hl=en" target="_blank" rel="noopener noreferrer" class="foot-link">Instagram</a>
-            </li>
-          </ul>
-        </nav>
-      </div>
-      <div class="foot-div3">
-        <p>© 2026 InvictusOS - The minimal, lightweight OS</p>
-        <nav aria-label="Legal" class="foot-nav"><a href="/privacy" class="legal-link">Privacy</a><a href="/terms" class="legal-link">Terms</a><a href="/support" class="legal-link">Support</a>
-        </nav>
+        </section>
       </div>
     </div>
-    <p id="fwm" aria-hidden="true" class="foot-p2">InvictusOS</p>
+  </section>
+  <!-- ======== MORE ======== -->
+  <section id="developers" aria-labelledby="dev-h" class="more">
+    <div class="more-grid">
+      <header class="dev-head">
+        <h2 id="dev-h" class="dev-title">More About the OS</h2>
+        <p class="team-p">We have designed InvictusOS to be as light as possible, with minimal background processes. It just has the essentials to keep it usable, including some other apps that might be useful for our users.</p>
+      </header>
+      <div class="spec-wrap">
+        <input type="radio" name="spec" id="spec-r1" class="sr-only" aria-label="Show Sagaris details" checked>
+        <input type="radio" name="spec" id="spec-r2" class="sr-only" aria-label="Show XIPHOS details">
+        <div id="spec-sagaris" class="spec-panel" role="group" aria-label="Sagaris specifications">
+          <p class="spec-tab spec-tab-ok"><span>Sagaris</span></p>
+          <div class="spec-card">
+          <dl class="spec-list">
+          <div class="spec-row"><dt class="spec-name">Kernel</dt><dd class="spec-val">Linux 4.x with a lean configuration tuned for low-memory systems</dd></div>
+          <div class="spec-row"><dt class="spec-name">Architecture</dt><dd class="spec-val">32-bit x86 builds, legacy-friendly boot options</dd></div>
+          <div class="spec-row"><dt class="spec-name">Desktop</dt><dd class="spec-val">Lightweight environment with minimal background services</dd></div>
+          <div class="spec-row"><dt class="spec-name">Updates</dt><dd class="spec-val">Image-based release model with predictable point updates</dd></div>
+        </dl>
+          </div>
+          <p class="spec-note">Sagaris can still be downloaded.</p>
+        </div>
+        <div id="spec-xiphos" class="spec-panel" role="group" aria-label="XIPHOS specifications">
+          <p class="spec-tab spec-tab-up"><span>XIPHOS</span></p>
+          <div class="spec-card">
+          <dl class="spec-list">
+          <div class="spec-row"><dt class="spec-name">Kernel</dt><dd class="spec-val">Custom Linux kernel tuned for older hardware and low memory use</dd></div>
+          <div class="spec-row"><dt class="spec-name">Architecture</dt><dd class="spec-val">64-bit x86 edition for low-end machines</dd></div>
+          <div class="spec-row"><dt class="spec-name">Installer</dt><dd class="spec-val">Graphical installer that makes setup simple</dd></div>
+          <div class="spec-row"><dt class="spec-name">Settings</dt><dd class="spec-val">Settings menu with factory reset</dd></div>
+        </dl>
+          </div>
+          <p class="spec-note">XIPHOS has been released.</p>
+        </div>
+        <div class="spec-nav">
+          <label for="spec-r2" class="spec-next spec-next-a"><span>Next: XIPHOS</span><svg class="icon-sm" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></label>
+          <label for="spec-r1" class="spec-next spec-next-b"><svg class="icon-sm" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg><span>Back: Sagaris</span></label>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ======== FEATURES ======== -->
+  <section id="features" aria-labelledby="feat-h" class="section-wrap">
+    <h2 id="feat-h" class="section-title">What's In &amp; What's Coming.</h2>
+    <p class="features-intro">InvictusOS is currently being actively developed and it keeps getting better and better.</p>
+    <ul class="card-grid">
+      <li><article class="feature-card feature-available"><span aria-hidden="true" class="feature-glyph">iv</span><span class="pill pill-ok">Available</span><h3 class="feature-title">Lightweight Desktop</h3><p class="muted">A minimal desktop environment with low background CPU and memory usage, tuned for older hardware.</p></article></li>
+      <li><article class="feature-card feature-available"><span aria-hidden="true" class="feature-glyph">32</span><span class="pill pill-ok">Available</span><h3 class="feature-title">Sagaris 32-bit x86 Support</h3><p class="muted">Full support for legacy 32-bit machines.</p></article></li>
+      <li><article class="feature-card feature-available"><span aria-hidden="true" class="feature-glyph">x64</span><span class="pill pill-ok">Released</span><h3 class="feature-title">XIPHOS Release</h3><p class="muted">A 64-bit edition for low-end machines that can still benefit from InvictusOS.</p></article></li>
+      <li><article class="feature-card feature-upcoming"><span aria-hidden="true" class="feature-glyph"><svg><use href="#i-dl" xlink:href="#i-dl"/></svg></span><span class="pill pill-upcoming">Upcoming</span><h3 class="feature-title">Graphical Installer for XIPHOS</h3><p class="muted">A graphical installer that makes setting up InvictusOS XIPHOS simple.</p></article></li>
+      <li><article class="feature-card feature-upcoming"><span aria-hidden="true" class="feature-glyph"><svg><use href="#i-gear" xlink:href="#i-gear"/></svg></span><span class="pill pill-upcoming">Upcoming</span><h3 class="feature-title">Settings and Factory Reset</h3><p class="muted">A settings and factory reset menu for InvictusOS XIPHOS.</p></article></li>
+      <li><article class="feature-card feature-upcoming"><span aria-hidden="true" class="feature-glyph"><svg><use href="#i-cpu" xlink:href="#i-cpu"/></svg></span><span class="pill pill-upcoming">Upcoming</span><h3 class="feature-title">Custom Linux Kernel</h3><p class="muted">A custom Linux kernel tuned for older hardware and low memory use.</p></article></li>
+    </ul>
+    <div class="more-row"><a href="/features" class="btn btn-primary">Explore More Features<svg class="icon-md" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></a></div>
+  </section>
+  <!-- ======== FAQ BAND ======== -->
+  <section id="faq" aria-labelledby="faq-h" class="faq-band">
+    <div class="faq-inner">
+      <div><h2 id="faq-h" class="section-title">Have Any Questions?</h2><p class="faq-text">Find answers to questions about installation, compatibility, and more.</p></div>
+      <div class="faq-circle"><span aria-hidden="true" class="faq-ring"></span><span aria-hidden="true" class="faq-ring faq-ring-outer"></span><a href="/faq" class="faq-button">Browse the FAQ<svg class="faq-arrow" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></a></div>
+    </div>
+  </section>
+  <!-- ======== HISTORY ======== -->
+  <section id="history" aria-labelledby="hist-h" class="section-wrap">
+    <h2 id="hist-h" class="section-title">From Experiment to Daily Driver</h2>
+    <p class="timeline-tag"><span class="uc">Idea</span> to <span class="uc">execution</span></p>
+    <ol class="timeline">
+      <li class="history-row"><span class="history-bar" aria-hidden="true"></span><h3 class="history-title"><span aria-hidden="true" class="history-dot"></span>Origins</h3><p class="history-text">We, a group of students, started building InvictusOS to try to revive an old laptop. This then turned into a project which we are iterating on.</p></li>
+      <li class="history-row"><span class="history-bar" aria-hidden="true"></span><h3 class="history-title"><span aria-hidden="true" class="history-dot"></span>Continuous Development</h3><p class="history-text">Over time, through trials, errors and testing, the first version focused on speed and compatibility was built.</p></li>
+      <li class="history-row history-last"><span class="history-bar" aria-hidden="true"></span><h3 class="history-title"><span aria-hidden="true" class="history-dot"></span>InvictusOS Sagaris Release</h3><p class="history-text">The current Sagaris release marks the first version of InvictusOS. It brings together all our work into a single build, and this is just the first step for what we have planned.</p></li>
+    </ol>
+  </section>
+  <!-- ======== CREATORS ======== -->
+  <section id="creators" aria-labelledby="cre-h" class="team-section">
+    <h2 id="cre-h" class="section-title">The Creators</h2>
+    <p class="team-p">Built by a student team aiming to keep old PCs alive.</p>
+    <ul class="team-ul">
+      <li><a href="https://memphims.neocities.org" rel="noopener noreferrer"><article class="team-card"><span class="avatar-ring"><img src="assets/sayansut.png" width="96" height="96" loading="lazy" decoding="async" alt="Portrait of Sayansut Mohapatra" class="team-img"></span><div class="team-body"><h3 class="team-name">Sayansut Mohapatra</h3><p class="team-role">Lead OS Developer</p></div></article></a></li>
+      <li><article class="team-card"><span class="avatar-ring"><img src="assets/shreyans.png" width="96" height="96" loading="lazy" decoding="async" alt="Portrait of Shreyans Das" class="team-img"></span><div class="team-body"><h3 class="team-name">Shreyans Das</h3><p class="team-role">Visual Design</p></div></article></li>
+      <li><a href="https://my-project-nine-green.vercel.app/" rel="noopener noreferrer"><article class="team-card"><span class="avatar-ring"><img src="assets/aarush.png" width="96" height="96" loading="lazy" decoding="async" alt="Portrait of Aarush Maharana" class="team-img"></span><div class="team-body"><h3 class="team-name">Aarush Maharana</h3><p class="team-role">OS Development &amp; Testing</p></div></article></a></li>
+      <li><a href="https://gauravmohapatra.neocities.org" rel="noopener noreferrer"><article class="team-card"><span class="avatar-ring"><img src="assets/gaurav.png" width="96" height="96" loading="lazy" decoding="async" alt="Portrait of Gaurav Mohapatra" class="team-img"></span><div class="team-body"><h3 class="team-name">Gaurav Mohapatra</h3><p class="team-role">Content &amp; Socials</p></div></article></a></li>
+      <li><article class="team-card"><span class="avatar-ring"><img src="assets/kmk.png" width="96" height="96" loading="lazy" decoding="async" alt="Portrait of KM Karthikeyan" class="team-img"></span><div class="team-body"><h3 class="team-name">KM Karthikeyan</h3><p class="team-role">Web &amp; Testing</p></div></article></li>
+    </ul>
+  </section>
+  <!-- ======== COMMUNITY ======== -->
+  <section id="community" aria-labelledby="com-h" class="section-wrap">
+    <h2 id="com-h" class="section-title">Join the Community</h2>
+    <p class="team-p">Stay connected with the project.</p>
+    <ul class="link-list">
+      <li><a href="https://github.com/Invictus-Project" target="_blank" rel="noopener noreferrer" class="link-row">GitHub<span class="sr-only"> (opens in a new tab)</span><svg class="link-row-arrow" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></a></li>
+      <li><a href="https://discord.gg/uG72zNaagW" target="_blank" rel="noopener noreferrer" class="link-row">Discord<span class="sr-only"> (opens in a new tab)</span><svg class="link-row-arrow" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></a></li>
+      <li><a href="https://x.com/OsInvictus82350" target="_blank" rel="noopener noreferrer" class="link-row">Twitter / X<span class="sr-only"> (opens in a new tab)</span><svg class="link-row-arrow" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></a></li>
+      <li><a href="https://www.youtube.com/@InvictusOS" target="_blank" rel="noopener noreferrer" class="link-row">YouTube<span class="sr-only"> (opens in a new tab)</span><svg class="link-row-arrow" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></a></li>
+      <li><a href="https://www.instagram.com/invictusos_/?hl=en" target="_blank" rel="noopener noreferrer" class="link-row">Instagram<span class="sr-only"> (opens in a new tab)</span><svg class="link-row-arrow" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></a></li>
+    </ul>
+  </section>
+  </main>
+  <!-- ======== FOOTER ======== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div><a href="#top" class="brand-link"><img src="assets/logo.svg" alt="" width="38" height="32" class="logo">InvictusOS</a>
+          <p class="footer-blurb">A minimal operating system built to keep old machines alive.</p></div>
+        <nav aria-label="About"><p class="foot-heading">About</p><ul>
+          <li><a href="#about" class="foot-link">About</a></li><li><a href="#features" class="foot-link">Features</a></li><li><a href="#requirements" class="foot-link">Requirements</a></li><li><a href="/download" class="foot-link">Download</a></li><li><a href="#history" class="foot-link">History</a></li></ul></nav>
+        <nav aria-label="Resources"><p class="foot-heading">Resources</p><ul>
+          <li><a href="/installation" class="foot-link">Installation</a></li><li><a href="/faq" class="foot-link">FAQ</a></li></ul></nav>
+        <nav aria-label="Community"><p class="foot-heading">Community</p><ul>
+          <li><a href="https://github.com/Invictus-Project" target="_blank" rel="noopener noreferrer" class="foot-link">GitHub</a></li>
+          <li><a href="https://discord.gg/uG72zNaagW" target="_blank" rel="noopener noreferrer" class="foot-link">Discord</a></li>
+          <li><a href="https://x.com/OsInvictus82350" target="_blank" rel="noopener noreferrer" class="foot-link">Twitter / X</a></li>
+          <li><a href="https://www.youtube.com/@InvictusOS" target="_blank" rel="noopener noreferrer" class="foot-link">YouTube</a></li>
+          <li><a href="https://www.instagram.com/invictusos_/?hl=en" target="_blank" rel="noopener noreferrer" class="foot-link">Instagram</a></li></ul></nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 InvictusOS - The minimal, lightweight OS</p>
+        <nav aria-label="Legal" class="legal-nav"><a href="/privacy" class="legal-link">Privacy</a><a href="/terms" class="legal-link">Terms</a><a href="/support" class="legal-link">Support</a></nav>
+      </div>
+    </div>
+    <p aria-hidden="true" class="footer-wordmark">InvictusOS</p>
   </footer>
   <!-- ======== BACK-TO-TOP BUTTON ======== -->
-  <button id="top-btn" type="button" aria-label="Back to top" class="fixed bottom-5 right-5 z-[56] hidden h-14 w-14 items-center justify-center rounded-full bg-ink/90 text-white backdrop-blur hover:bg-brand"><svg viewBox="0 0 56 56" class="totop-svg" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="none" stroke-width="2" class="stroke-white/20"/><circle id="top-ring" cx="28" cy="28" r="22" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="138.2" class="stroke-link"/></svg><svg class="totop-svg2" aria-hidden="true"><use href="#i-ar"/></svg></button>
-  <!-- ======== "SIMPLE SITE" NOTICE ======== -->
-  <aside id="note" role="region" aria-labelledby="note-h" class="[&[hidden]]:hidden fixed bottom-[88px] left-3 right-3 z-[60] flex rounded-2xl border border-white/20 bg-black/95 shadow-2xl backdrop-blur sm:bottom-[88px] sm:left-auto sm:right-5 sm:max-w-[520px]">
-    <div class="note-div">
-      <h2 id="note-h" class="note-h2">Simple Site Available</h2>
-      <p class="note-p">This main site is built for modern displays, but if it feels heavy or sluggish, you can switch to our lighter simple site instantly. We stripped out the visuals and animations in the simple site so you can browse without lag on older PCs. </p> <a href="/simple" class="note-a">Go to Simple Site</a>
-    </div> <button id="note-x" type="button" aria-label="Dismiss simple site notice" class="note-button"> <svg class="note-svg" aria-hidden="true"><use href="#i-x"/></svg></button>
-  </aside>
+  <button id="top-btn" type="button" aria-label="Back to top" class="totop"><svg viewBox="0 0 56 56" class="totop-ring" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="none" stroke-width="2" class="ring-bg"/><circle id="top-ring" cx="28" cy="28" r="22" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="138.2" class="ring-fg"/></svg><svg class="totop-arrow" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></button>
 
 <script>
-/*
- * InvictusOS - page behaviour (editable source; build.py inlines it into index.html).
- * Everything here is progressive enhancement: with JavaScript off the page
- * simply shows its final, plain state.
- * The "Animations" switch in the header turns every effect below off.
- */
-(function() {
-  /* Quick legend: d=<html>  n=notice box  b=burger  mn=phone menu  mts=Animations switches
-     h1=hero wordmark  fig=hero image  sc=About paragraph  fw=footer wordmark  ft=footer
-     ST=colour stops for the background hue shift (R,G,B) */
-  var d = document.documentElement,
-    $ = function(i) {
-      return document.getElementById(i)
-    },
-    n = $("note"),
-    b = $("burger"),
-    mn = $("mnav"),
-    mts = [].slice.call(document.querySelectorAll("[data-motion-switch]"));
-  var h1 = $("hero-h"),
-    fig = $("hfig"),
-    fw = $("fwm"),
-    sc = $("scrub"),
-    ft = document.querySelector("footer");
-  var bars = [].slice.call(document.querySelectorAll("[data-bar]")),
-    cnt = [].slice.call(document.querySelectorAll("[data-count]"));
-  var spd = [].slice.call(document.querySelectorAll("[data-speed]")),
-    drift = [].slice.call(document.querySelectorAll("main h2"));
-  var tint = $("tint"),
-    ST = [
-      [26, 26, 166],
-      [29, 91, 134],
-      [20, 20, 122],
-      [26, 60, 150],
-      [29, 91, 134],
-      [20, 20, 122]
-    ];
-  var rqs = $("requirements"),
-    lists = [].slice.call(rqs.querySelectorAll("ul")),
-    rows = [].slice.call(rqs.querySelectorAll(".rq"));
-  lists.forEach(function(u, k) {
-    [].forEach.call(u.querySelectorAll(".rq"), function(r, i) {
-      r.style.setProperty("--d", (i * 170 + k * 90) + "ms")
-    })
-  });
+/* InvictusOS page behaviour. Plain old-style JavaScript (works from IE9 on; older browsers just show the finished page). */
+(function () {
+  var d = document.documentElement;
 
-  function rowsCheck() {
-    lists.forEach(function(u) {
-      var o = u.getBoundingClientRect().top < innerHeight * .82;
-      [].forEach.call(u.querySelectorAll(".rq"), function(r) {
-        r.classList.toggle("on", o)
-      })
-    })
-  }
-
-  function arm(v) {
-    rqs.classList.toggle("arm", v);
-    rows.forEach(function(r) {
-      r.classList.toggle("on", !v)
-    });
-    if (v) rowsCheck()
-  }
-
-  function tintc() {
-    var mx = d.scrollHeight - innerHeight,
-      p = mx > 0 ? cl(scrollY / mx) : 0,
-      f = p * (ST.length - 1),
-      i = Math.min(Math.floor(f), ST.length - 2),
-      t = f - i,
-      a = ST[i],
-      b = ST[i + 1];
-    tint.style.backgroundColor = "rgb(" + [0, 1, 2].map(function(k) {
-      return Math.round(a[k] + (b[k] - a[k]) * t)
-    }).join(",") + ")"
-  }
-  var words = [],
-    counted = false,
-    ticking = false,
-    calm = false,
-    tp = 0,
-    sp = 0,
-    wr = false;
-
-  // ---- small helpers -------------------------------------------------------
-  function cl(v) {
-    return v < 0 ? 0 : v > 1 ? 1 : v
-  }
-
-  function st(k, v) {
-    try {
-      if (v === undefined) return localStorage.getItem(k);
-      localStorage.setItem(k, v)
-    } catch (e) {}
-    return null
-  }
-
-  function pr(e) {
-    var r = e.getBoundingClientRect();
-    return cl((innerHeight - r.top) / (innerHeight + r.height))
-  }
+  // old browsers without flex "gap": let the CSS use margins instead
   try {
-    if (sessionStorage.getItem("iv-note") === "1") n.hidden = true
+    var box = document.createElement("div");
+    box.style.cssText = "display:flex;flex-direction:column;row-gap:1px";
+    box.appendChild(document.createElement("div"));
+    box.appendChild(document.createElement("div"));
+    d.appendChild(box);
+    if (box.scrollHeight !== 1 && (" " + d.className + " ").indexOf(" no-flex-gap ") < 0) d.className += " no-flex-gap";
+    d.removeChild(box);
   } catch (e) {}
-  $("note-x").addEventListener("click", function() {
-    n.hidden = true;
-    try {
-      sessionStorage.setItem("iv-note", "1")
-    } catch (e) {}
-  });
 
-  // ---- mobile menu + "Simple Site" notice ----------------------------------
-  function set(o) {
-    mn.hidden = !o;
-    b.setAttribute("aria-expanded", String(o));
-    b.setAttribute("aria-label", o ? "Close menu" : "Open menu")
-  }
-  b.addEventListener("click", function() {
-    set(b.getAttribute("aria-expanded") !== "true")
-  });
-  mn.addEventListener("click", function(e) {
-    if (e.target.closest("a")) set(false)
-  });
-  document.addEventListener("click", function(e) {
-    if (!mn.hidden && !mn.contains(e.target) && !b.contains(e.target)) set(false)
-  });
-  document.addEventListener("keydown", function(e) {
-    if (e.key === "Escape" && !mn.hidden) {
-      set(false);
-      b.focus()
+  if (!document.querySelectorAll || !window.addEventListener) return;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+  var has = function (el, c) { return (" " + el.className + " ").indexOf(" " + c + " ") > -1; };
+  var add = function (el, c) { if (!has(el, c)) el.className += (el.className ? " " : "") + c; };
+  var remove = function (el, c) { el.className = (" " + el.className + " ").replace(" " + c + " ", " ").replace(/^\s+|\s+$/g, ""); };
+  var toArray = function (list) { var a = [], i; for (i = 0; i < list.length; i++) a.push(list[i]); return a; };
+  var raf = window.requestAnimationFrame || window.webkitRequestAnimationFrame || window.mozRequestAnimationFrame || function (f) { return setTimeout(f, 16); };
+
+  var requirements = $("requirements");
+  var topButton = $("top-btn");
+  var topRing = $("top-ring");
+  var menu = $("mnav");
+  var burger = $("burger");
+  var ticking = false;
+  var topShown = false;
+  var lastY = -1;
+  var reduced = !!(window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches);
+  var canAnimate = !reduced && !!(window.CSS && CSS.supports && CSS.supports("--a", "0"));
+
+  // ---- scroll effect: requirement ticks draw in one after another (only where the browser can do it) ----
+  // each list is looked up once here, never again while scrolling
+  var lists = [];
+  (function () {
+    var uls = requirements.querySelectorAll("ul"), k, i, rows;
+    for (k = 0; k < uls.length; k++) {
+      rows = toArray(uls[k].querySelectorAll(".rq"));
+      if (canAnimate) for (i = 0; i < rows.length; i++) rows[i].style.setProperty("--d", (i * 170 + k * 90) + "ms");
+      lists.push({ el: uls[k], rows: rows, on: false });
     }
-  });
-  addEventListener("resize", function() {
-    if (innerWidth >= 768) set(false)
-  });
-  /* About statement: one span per word so the brightness can follow the scroll */
-  (function() {
-    var t = sc.textContent.trim().split(/\s+/);
-    sc.textContent = "";
-    t.forEach(function(w, i) {
-      var s = document.createElement("span");
-      s.textContent = w;
-      sc.appendChild(s);
-      words.push(s);
-      if (i < t.length - 1) sc.appendChild(document.createTextNode(" "))
-    })
+    if (canAnimate) add(requirements, "arm");
   })();
-  // ---- animations switch state ---------------------------------------------
-  function on() {
-    return d.getAttribute("data-motion") !== "off"
-  }
 
-  // ---- About paragraph: words brighten as you scroll -----------------------
-  function paint() {
-    wr = false;
-    if (!on()) return;
-    sp += (tp - sp) * .16;
-    if (Math.abs(tp - sp) < .0008) sp = tp;
-    var k = words.length,
-      soft = 8;
-    for (var i = 0; i < k; i++) words[i].style.opacity = (.25 + .75 * cl((sp * (k + soft) - i) / soft)).toFixed(3);
-    if (sp !== tp) {
-      wr = true;
-      requestAnimationFrame(paint)
-    }
-  }
-  var tb = $("top-btn"),
-    tr = $("top-ring");
-
-  // ---- back-to-top button with progress ring -------------------------------
-  function topbtn() {
-    var y = scrollY,
-      mx = d.scrollHeight - innerHeight,
-      sh = y > innerHeight * .8;
-    tb.classList.toggle("hidden", !sh);
-    tb.classList.toggle("flex", sh);
-    tr.setAttribute("stroke-dashoffset", (138.2 * (1 - (mx > 0 ? cl(y / mx) : 0))).toFixed(1))
-  }
-  tb.addEventListener("click", function() {
-    scrollTo({
-      top: 0,
-      behavior: on() ? "smooth" : "auto"
-    })
-  });
-
-  // ---- scroll effects: runs (throttled) on every scroll -----------------------
   function update() {
-    topbtn();
-    if (!on()) return;
-    var vh = innerHeight,
-      y = scrollY,
-      max = d.scrollHeight - vh;
-    var r = sc.getBoundingClientRect();
-    tp = cl((vh * .9 - r.top) / (r.height + vh * .35));
-    if (!wr) {
-      wr = true;
-      requestAnimationFrame(paint)
+    var vh = window.innerHeight || d.clientHeight;
+    var y = window.pageYOffset || d.scrollTop || 0;
+    var i, j, list, seen;
+
+    // back-to-top button with a progress ring (only touched when something changed)
+    if (y !== lastY) {
+      lastY = y;
+      var max = d.scrollHeight - vh;
+      var show = y > vh * 0.8;
+      if (show !== topShown) {
+        topShown = show;
+        if (show) add(topButton, "show"); else remove(topButton, "show");
+      }
+      topRing.setAttribute("stroke-dashoffset", (138.2 * (1 - (max > 0 ? clamp(y / max) : 0))).toFixed(1));
     }
-    tintc();
-    rowsCheck();
-    var ctop = cd.getBoundingClientRect().top;
-    if (ctop < vh * .8) ct = 1;
-    else if (ctop > vh * .98) ct = 0;
-    if (!cr && cp !== ct) {
-      cr = true;
-      cl0 = 0;
-      requestAnimationFrame(cstep)
+    if (!canAnimate) return;
+
+    for (i = 0; i < lists.length; i++) {
+      list = lists[i];
+      seen = list.el.getBoundingClientRect().top < vh * 0.82;
+      if (seen === list.on) continue;
+      list.on = seen;
+      for (j = 0; j < list.rows.length; j++) { if (seen) add(list.rows[j], "on"); else remove(list.rows[j], "on"); }
     }
-    bars.forEach(function(e) {
-      e.style.transform = "scaleX(" + cl((vh * .85 - e.parentNode.getBoundingClientRect().top) / (vh * .4)) + ")"
-    });
-    if (calm) return;
-    var hp = cl(y / vh);
-    h1.style.transform = "translate3d(" + (-hp * 7) + "vw,0,0)";
-    fig.style.translate = "0 " + (hp * 60) + "px";
-    if (innerWidth >= 768) spd.forEach(function(e) {
-      e.style.translate = "0 " + ((.5 - pr(e.parentNode)) * e.getAttribute("data-speed")).toFixed(1) + "px"
-    });
-    drift.forEach(function(h, i) {
-      h.style.translate = ((pr(h.parentNode) - .5) * (i % 2 ? -5 : 5)).toFixed(2) + "vw 0"
-    });
-    var f = ft.getBoundingClientRect();
-    fw.style.transform = "translate3d(0," + ((1 - cl((vh - f.top) / (f.height * .8))) * 70) + "px,0)";
   }
 
-  // ---- animations switched OFF: put everything back to its plain state ----
-  function reset() {
-    tint.style.backgroundColor = "";
-    h1.style.transform = fw.style.transform = "";
-    fig.style.translate = "";
-    spd.concat(drift).forEach(function(e) {
-      e.style.translate = ""
-    });
-    words.forEach(function(w) {
-      w.style.opacity = ""
-    });
-    bars.forEach(function(e) {
-      e.style.transform = ""
-    });
-    cnt.forEach(function(e) {
-      e.textContent = e.getAttribute("data-count")
-    });
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    raf(function () { ticking = false; update(); });
+  }
+  window.addEventListener("scroll", onScroll, false);
+  window.addEventListener("resize", onScroll, false);
+  topButton.addEventListener("click", function () { window.scrollTo(0, 0); }, false);
+
+  // ---- phone menu ----
+  function menuOpen() { return !menu.hasAttribute("hidden"); }
+  function setMenu(open) {
+    if (open) menu.removeAttribute("hidden"); else menu.setAttribute("hidden", "");
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+  function outsideMenu(e) { return menuOpen() && !menu.contains(e.target) && !burger.contains(e.target); }
+  function insideLink(node) {
+    while (node && node !== menu) { if (node.tagName === "A") return true; node = node.parentNode; }
+    return false;
   }
 
-  function req() {
-    if (!ticking) {
-      ticking = true;
-      requestAnimationFrame(function() {
-        ticking = false;
-        update()
-      })
-    }
-  }
-  addEventListener("scroll", req, {
-    passive: true
-  });
-  addEventListener("resize", req);
-  var cd = cnt[0].closest("dl"),
-    cp = 0,
-    ct = 0,
-    cr = false,
-    cl0 = 0;
+  burger.addEventListener("click", function () { setMenu(!menuOpen()); }, false);
+  menu.addEventListener("click", function (e) { if (insideLink(e.target)) setMenu(false); }, false);
+  document.addEventListener("click", function (e) { if (outsideMenu(e)) setMenu(false); }, false);
+  document.addEventListener("focusin", function (e) { if (outsideMenu(e)) setMenu(false); }, false);
+  document.addEventListener("keydown", function (e) {
+    if ((e.key === "Escape" || e.key === "Esc" || e.keyCode === 27) && menuOpen()) { setMenu(false); burger.focus(); }
+  }, false);
+  window.addEventListener("resize", function () { if ((window.innerWidth || d.clientWidth) >= 960) setMenu(false); }, false);
 
-  // ---- stat numbers: count up when on screen, back to 0 once off screen ----
-  function dc() {
-    var e = 1 - Math.pow(1 - cp, 3);
-    cnt.forEach(function(c) {
-      c.textContent = Math.round(c.getAttribute("data-count") * e)
-    })
-  }
-  /* stat numbers: count up once the panel is on screen, count back down only after it has left the screen */
-  function cstep(t) {
-    var dt = cl0 ? Math.min(t - cl0, 100) : 16;
-    cl0 = t;
-    if (!on()) {
-      cr = false;
-      return
-    }
-    cp = ct > cp ? Math.min(ct, cp + dt / 1100) : Math.max(ct, cp - dt / 450);
-    dc();
-    if (cp !== ct) requestAnimationFrame(cstep);
-    else cr = false
-  }
+  // ---- keyboard: in-page links and the skip link move focus to their target ----
+  window.addEventListener("hashchange", function () {
+    var target = $(location.hash.slice(1));
+    if (!target) return;
+    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    try { target.focus({ preventScroll: true }); } catch (e) { target.focus(); }
+  }, false);
 
-  // ---- the "Animations" switch (remembers your choice) ---------------------
-  function motion(v, save) {
-    d.setAttribute("data-motion", v ? "on" : "off");
-    mts.forEach(function(s) {
-      s.setAttribute("aria-checked", String(v))
-    });
-    if (save) {
-      st("iv-motion", v ? "on" : "off");
-      calm = false
-    }
-    arm(v);
-    if (v) {
-      sp = tp;
-      dc();
-      update()
-    } else {
-      reset()
-    }
-  }
-  var pref = st("iv-motion"),
-    rm = matchMedia("(prefers-reduced-motion:reduce)").matches;
-  calm = rm && !pref; /* reduced-motion visitors keep the colour effects but no movement until they switch animations on */
-  motion(pref ? pref === "on" : true, false);
-  mts.forEach(function(s) {
-    s.addEventListener("click", function() {
-      motion(!on(), true)
-    })
-  });
-  /* eased wheel scrolling (mouse wheels only; touch and keyboard stay native) */
-  var tgt = 0,
-    cur = 0,
-    anim = false,
-    fine = matchMedia("(pointer:fine)").matches;
-  var lt = 0;
-
-  // ---- eased mouse-wheel scrolling (touch + keyboard stay native) ----------
-  function lerp(t) {
-    var dt = lt ? Math.min(t - lt, 100) : 16;
-    lt = t;
-    var df = tgt - cur;
-    cur += df * (1 - Math.exp(-dt / 90));
-    if (Math.abs(df) < .4) {
-      cur = tgt;
-      anim = false;
-      lt = 0
-    }
-    scrollTo({
-      top: cur,
-      behavior: "instant"
-    });
-    if (anim) requestAnimationFrame(lerp)
-  }
-  addEventListener("wheel", function(e) {
-    if (!fine || !on() || calm || e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-    for (var el = e.target; el && el !== document.body && el.nodeType === 1; el = el.parentNode) {
-      if (el.scrollHeight > el.clientHeight && /(auto|scroll)/.test(getComputedStyle(el).overflowY)) return
-    }
-    e.preventDefault();
-    if (!anim) {
-      cur = tgt = scrollY
-    }
-    var dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
-    tgt = Math.max(0, Math.min(d.scrollHeight - innerHeight, tgt + dy));
-    if (!anim) {
-      anim = true;
-      requestAnimationFrame(lerp)
-    }
-  }, {
-    passive: false
-  });
-  addEventListener("scroll", function() {
-    if (!anim) cur = tgt = scrollY
-  }, {
-    passive: true
-  });
+  update();
 })();
 </script>
 </body>
