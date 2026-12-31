@@ -29,7 +29,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta http-equiv="Content-Security-Policy" content="
     default-src 'none';
-    script-src 'sha256-HklAjeNk85oDtDkkg389jXa+40F0euyG+5AfWiV9YHo=' 'unsafe-inline';
+    script-src 'sha256-Bm5dycvUY4SithI0AUwS0oSUY0gF85hh+gfsm0jXhEs=' 'unsafe-inline';
     style-src 'self' 'unsafe-inline';
     font-src 'self';
     img-src 'self' data:;
@@ -53,37 +53,26 @@
 {"@type":"Person","name":"KM Karthikeyan","jobTitle":"Web & Testing"}]},
 {"@type":"SoftwareApplication","@id":"https://webinvictusos.neocities.org/#os","name":"InvictusOS","applicationCategory":"OperatingSystem","operatingSystem":"Linux 4.x based, 32-bit x86","description":"InvictusOS is a lightweight operating system designed to run on low-end and outdated laptops and desktops. It stays fast and responsive while keeping resource usage low.","image":"https://webinvictusos.neocities.org/assets/desktop.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"memoryRequirements":"512 MB RAM","storageRequirements":"5 GB","processorRequirements":"900 MHz Pentium III / Atom","softwareVersion":"Sagaris","publisher":{"@id":"https://webinvictusos.neocities.org/#org"}}]}
 </script>
-<!--[if lt IE 9]><script>(function(){var t="abbr article aside figure footer header main nav picture section source".split(" "),i=t.length;while(i--){document.createElement(t[i]);}document.documentElement.className+=" no-flex-gap";})();</script><![endif]-->
+<!--[if lt IE 9]><script>(function(){var t="abbr article aside details figure footer header main nav picture section source summary".split(" "),i=t.length;while(i--){document.createElement(t[i]);}document.documentElement.className+=" no-flex-gap";})();</script><![endif]-->
 <!--[if lte IE 6]><style>.mnav{display:none}</style><![endif]-->
 <link rel="stylesheet" href="style.css">
 <!--[if lt IE 9]><style>
-.p-home .spec-nav { display: none; }
-.p-home .hero-grid:after, .p-home .req-grid:after, .p-home .more-grid:after, .p-home .history-row:after, .p-home .spec-row:after { content: ""; display: block; clear: both; }
-.p-home .stat-cell { float: left; width: 50%; min-height: 140px; }
-.p-home .team-ul li { display: inline-block; vertical-align: top; width: 45%; margin: 0 4% 16px 0; }
-.p-home .footer-grid > div, .p-home .footer-grid > nav { display: inline-block; vertical-align: top; width: 45%; margin: 0 4% 40px 0; }
-.p-home .spec-name { float: left; width: 144px; }
-.p-home .spec-val { margin-left: 168px; }
-.p-home .card-grid li { display: inline-block; vertical-align: top; width: 30%; margin: 0 2.5% 20px 0; }
-.p-home .history-title { float: left; width: 38%; margin-right: 4%; }
-.p-home .history-text { float: left; width: 58%; }
-.p-home .stat-cell { width: 25%; }
-.p-home .team-ul li { width: 22%; margin: 0 2% 16px 0; }
-.p-home .footer-grid > div { width: 27%; margin: 0 3% 40px 0; }
-.p-home .footer-grid > nav { width: 17%; margin: 0 3% 40px 0; }
-.p-home .hero-copy { float: left; width: 46%; margin-right: 4%; }
-.p-home .hero-figure { float: left; width: 50%; }
-.p-home .req-card { float: left; width: 49%; }
-.p-home .req-min { margin-right: 2%; }
-.p-home .dev-head { float: left; width: 38%; margin-right: 4%; }
-.p-home .spec-wrap { float: left; width: 58%; }
+.p-home .hero-grid:after { content: ""; display: block; clear: both; }
+.p-home .hero-copy { float: left; width: 52%; margin-right: 4%; }
+.p-home .hero-figure { float: left; width: 44%; }
+.p-home .edition, .p-home .roadmap-col { display: inline-block; vertical-align: top; width: 46%; margin: 0 3% 20px 0; }
+.p-home .shot { display: inline-block; vertical-align: top; width: 30%; min-height: 180px; margin: 0 2.5% 20px 0; }
+.p-home .meta-cell { float: left; width: 25%; }
+.p-home .team-row li { display: inline-block; vertical-align: top; width: 17%; margin: 0 2.5% 16px 0; }
+.p-home .stat-cell { float: left; width: 25%; min-height: 140px; }
+.p-home .feature-list { overflow: hidden; border-top: 1px solid #4d4d4d; border-left: 1px solid #4d4d4d; }
+.p-home .feature-row { float: left; width: 33.333%; min-height: 340px; padding: 32px; border-right: 1px solid #4d4d4d; border-bottom: 1px solid #4d4d4d; }
 </style><![endif]-->
 <!--[if lt IE 8]><style>
-.p-home .hero-grid, .p-home .req-grid, .p-home .more-grid, .p-home .history-row, .p-home .spec-row { zoom: 1; }
-.p-home .card-grid li, .p-home .team-ul li, .p-home .footer-grid div, .p-home .stat-cell { display: inline; zoom: 1; }
-.p-home .hero-copy, .p-home .dev-head, .p-home .history-title, .p-home .req-min { display: inline; }
+.p-home .hero-grid, .p-home .feature-list, .p-home .meta-strip { zoom: 1; }
+.p-home .edition, .p-home .roadmap-col, .p-home .shot, .p-home .team-row li { display: inline; zoom: 1; }
+.p-home .hero-copy, .p-home .stat-cell { display: inline; }
 .p-home .stat-cell { width: 20%; }
-.p-home .req-card { width: 40%; }
 </style><![endif]-->
 </head>
 <body>
@@ -93,9 +82,6 @@
   <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>
     <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></symbol>
     <symbol id="i-ar" viewBox="0 0 24 24"><path d="M5 12h14m-6-6l6 6-6 6"/></symbol>
-    <symbol id="i-ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
-    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></symbol>
   </defs></svg>
 
   <!-- ======== HEADER / NAVIGATION ======== -->
@@ -103,39 +89,52 @@
     <div class="header-row">
       <a href="#top" class="brand-link" aria-label="InvictusOS home"><img src="assets/logo.svg" alt="" width="38" height="32" class="logo">InvictusOS</a>
       <nav aria-label="Primary" class="nav">
-        <a href="#requirements" class="nav-link">Requirements</a>
+        <a href="#about" class="nav-link">About</a>
         <a href="#features" class="nav-link">Features</a>
-        <a href="/installation" class="nav-link">Installation</a>
-        <a href="/faq" class="nav-link">FAQ</a>
+        <a href="#editions" class="nav-link">Editions</a>
+        <a href="#install-faq" class="nav-link">Install &amp; FAQ</a>
+        <a href="#requirements" class="nav-link">Requirements</a>
+        <a href="#community" class="nav-link">Community</a>
       </nav>
-      <a href="/download" class="header-download">Download</a>
+      <a href="/downloads" class="header-download">Download</a>
       <button id="burger" type="button" class="burger" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span class="burger-bar"></span><span class="burger-bar"></span><span class="burger-bar"></span></button>
     </div>
     <div id="mnav" class="mnav" hidden>
       <nav aria-label="Mobile" class="mnav-links">
-        <a href="#requirements" class="mnav-link">Requirements<svg class="icon-sm" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></a>
+        <a href="#about" class="mnav-link">About<svg class="icon-sm" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></a>
         <a href="#features" class="mnav-link">Features<svg class="icon-sm" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></a>
-        <a href="/installation" class="mnav-link">Installation<svg class="icon-sm" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></a>
-        <a href="/faq" class="mnav-link">FAQ<svg class="icon-sm" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></a>
+        <a href="#editions" class="mnav-link">Editions<svg class="icon-sm" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></a>
+        <a href="#install-faq" class="mnav-link">Install &amp; FAQ<svg class="icon-sm" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></a>
+        <a href="#requirements" class="mnav-link">Requirements<svg class="icon-sm" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></a>
+        <a href="#community" class="mnav-link">Community<svg class="icon-sm" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></a>
       </nav>
       <div class="mnav-actions">
-        <a href="/download" class="mnav-download">Download</a>
+        <a href="/downloads" class="mnav-download">Download</a>
       </div>
     </div>
   </header>
   <main id="main" tabindex="-1">
+
   <!-- ======== HERO ======== -->
   <section id="top" aria-labelledby="hero-h" class="hero"><span aria-hidden="true" class="glow glow-blue"></span><span aria-hidden="true" class="glow glow-teal"></span>
-    <h1 id="hero-h" class="hero-title">InvictusOS</h1>
+    <a class="hero-announce" href="#editions"><span>XIPHOS has launched in beta. It is not stable yet.</span> <span class="hero-announce-link">See the details<svg class="icon-sm" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></span></a>
     <div class="hero-grid">
-      <div class="hero-copy"><img src="assets/logo.svg" alt="" width="77" height="64" class="hero-logo">
+      <div class="hero-copy">
+        <h1 id="hero-h" class="hero-title">InvictusOS</h1>
         <p class="hero-tag">Lightweight | Fast | Reliable</p>
         <p class="hero-lead">A minimal operating system that keeps old machines alive.</p>
-        <div class="hero-actions"><a href="/download" class="btn btn-primary"><svg class="icon-sm" aria-hidden="true"><use href="#i-dl" xlink:href="#i-dl"/></svg>Download</a><a href="#about" class="btn btn-outline">Learn More <svg class="icon-md" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></a></div>
+        <div class="hero-actions"><a href="/downloads" class="btn btn-primary btn-wide"><svg class="icon-sm" aria-hidden="true"><use href="#i-dl" xlink:href="#i-dl"/></svg>Download</a><a href="#about" class="btn btn-outline btn-wide">Learn More <svg class="icon-sm" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></a></div>
+        <div class="meta-strip">
+          <div class="meta-cell"><span class="meta-k">Latest</span><strong class="meta-v">XIPHOS</strong></div>
+          <div class="meta-cell"><span class="meta-k">Arch</span><strong class="meta-v">32-bit / 64-bit</strong></div>
+          <div class="meta-cell"><span class="meta-k">ISO Size</span><strong class="meta-v"></strong></div>
+          <div class="meta-cell"><span class="meta-k">Idle RAM</span><strong class="meta-v"></strong></div>
+        </div>
       </div>
       <figure class="hero-figure"><picture><!--[if IE 9]><video style="display:none"><![endif]--><source srcset="assets/desktop.webp" type="image/webp"><!--[if IE 9]></video><![endif]--><img src="assets/desktop.png" width="803" height="604" fetchpriority="high" decoding="async" alt="The InvictusOS desktop with a cloudy sky wallpaper, a top panel and an app dock" class="hero-image"></picture></figure>
     </div>
   </section>
+
   <!-- ======== ABOUT ======== -->
   <section id="about" aria-labelledby="about-h" class="section-wrap">
     <h2 id="about-h" class="section-title">What Is InvictusOS</h2>
@@ -147,111 +146,157 @@
       <div class="stat-cell"><dt class="stat-label">GPU Required</dt><dd class="stat-value stat-no">NO</dd></div>
     </dl>
   </section>
-  <!-- ======== SYSTEM REQUIREMENTS ======== -->
-  <section id="requirements" aria-labelledby="req-h" class="requirements">
-    <div class="requirements-inner">
-      <h2 id="req-h" class="section-title">Runs on Nearly Anything.</h2>
-      <div class="req-grid">
-        <section aria-labelledby="min-h" class="req-card req-min">
-          <h3 id="min-h" class="req-title">Minimum</h3>
-          <ul class="req-list">
-            <li class="rq req-row"><svg class="icon-tick" aria-hidden="true"><use href="#i-ck" xlink:href="#i-ck"/></svg>900 MHz Processor (Pentium III / Atom)</li>
-            <li class="rq req-row"><svg class="icon-tick" aria-hidden="true"><use href="#i-ck" xlink:href="#i-ck"/></svg>512 MB RAM</li>
-            <li class="rq req-row"><svg class="icon-tick" aria-hidden="true"><use href="#i-ck" xlink:href="#i-ck"/></svg>5 GB Free Disk Space</li>
-            <li class="rq req-row"><svg class="icon-tick" aria-hidden="true"><use href="#i-ck" xlink:href="#i-ck"/></svg>No GPU Required</li>
-            <li class="rq req-row"><svg class="icon-tick" aria-hidden="true"><use href="#i-ck" xlink:href="#i-ck"/></svg>640×480 (VGA) Display</li>
-          </ul>
-        </section>
-        <section aria-labelledby="rec-h" class="req-card req-rec">
-          <h3 id="rec-h" class="req-title">Recommended</h3>
-          <ul class="req-list">
-            <li class="rq req-row"><svg class="icon-tick" aria-hidden="true"><use href="#i-ck" xlink:href="#i-ck"/></svg>1 GHz Processor</li>
-            <li class="rq req-row"><svg class="icon-tick" aria-hidden="true"><use href="#i-ck" xlink:href="#i-ck"/></svg>1 GB RAM</li>
-            <li class="rq req-row"><svg class="icon-tick" aria-hidden="true"><use href="#i-ck" xlink:href="#i-ck"/></svg>15 GB Disk Space</li>
-            <li class="rq req-row"><svg class="icon-tick" aria-hidden="true"><use href="#i-ck" xlink:href="#i-ck"/></svg>No GPU Required</li>
-            <li class="rq req-row"><svg class="icon-tick" aria-hidden="true"><use href="#i-ck" xlink:href="#i-ck"/></svg>1024×600 Display</li>
-          </ul>
-        </section>
-      </div>
-    </div>
-  </section>
-  <!-- ======== MORE ======== -->
-  <section id="developers" aria-labelledby="dev-h" class="more">
-    <div class="more-grid">
-      <header class="dev-head">
-        <h2 id="dev-h" class="dev-title">More About the OS</h2>
-        <p class="team-p">We have designed InvictusOS to be as light as possible, with minimal background processes. It just has the essentials to keep it usable, including some other apps that might be useful for our users.</p>
-      </header>
-      <div class="spec-wrap">
-        <input type="radio" name="spec" id="spec-r1" class="sr-only" aria-label="Show Sagaris details" checked>
-        <input type="radio" name="spec" id="spec-r2" class="sr-only" aria-label="Show XIPHOS details">
-        <div id="spec-sagaris" class="spec-panel" role="group" aria-label="Sagaris specifications">
-          <p class="spec-tab spec-tab-ok"><span>Sagaris</span></p>
-          <div class="spec-card">
-          <dl class="spec-list">
-          <div class="spec-row"><dt class="spec-name">Kernel</dt><dd class="spec-val">Linux 4.x with a lean configuration tuned for low-memory systems</dd></div>
-          <div class="spec-row"><dt class="spec-name">Architecture</dt><dd class="spec-val">32-bit x86 builds, legacy-friendly boot options</dd></div>
-          <div class="spec-row"><dt class="spec-name">Desktop</dt><dd class="spec-val">Lightweight environment with minimal background services</dd></div>
-          <div class="spec-row"><dt class="spec-name">Updates</dt><dd class="spec-val">Image-based release model with predictable point updates</dd></div>
-        </dl>
-          </div>
-          <p class="spec-note">Sagaris can still be downloaded.</p>
-        </div>
-        <div id="spec-xiphos" class="spec-panel" role="group" aria-label="XIPHOS specifications">
-          <p class="spec-tab spec-tab-up"><span>XIPHOS</span></p>
-          <div class="spec-card">
-          <dl class="spec-list">
-          <div class="spec-row"><dt class="spec-name">Kernel</dt><dd class="spec-val">Custom Linux kernel tuned for older hardware and low memory use</dd></div>
-          <div class="spec-row"><dt class="spec-name">Architecture</dt><dd class="spec-val">64-bit x86 edition for low-end machines</dd></div>
-          <div class="spec-row"><dt class="spec-name">Installer</dt><dd class="spec-val">Graphical installer that makes setup simple</dd></div>
-          <div class="spec-row"><dt class="spec-name">Settings</dt><dd class="spec-val">Settings menu with factory reset</dd></div>
-        </dl>
-          </div>
-          <p class="spec-note">XIPHOS has been released.</p>
-        </div>
-        <div class="spec-nav">
-          <label for="spec-r2" class="spec-next spec-next-a"><span>Next: XIPHOS</span><svg class="icon-sm" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></label>
-          <label for="spec-r1" class="spec-next spec-next-b"><svg class="icon-sm" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg><span>Back: Sagaris</span></label>
-        </div>
-      </div>
-    </div>
-  </section>
+
   <!-- ======== FEATURES ======== -->
-  <section id="features" aria-labelledby="feat-h" class="section-wrap">
+  <section id="features" aria-labelledby="feat-h" class="features-band">
+   <div class="section-wrap">
     <h2 id="feat-h" class="section-title">What's In &amp; What's Coming.</h2>
     <p class="features-intro">InvictusOS is currently being actively developed and it keeps getting better and better.</p>
-    <ul class="card-grid">
-      <li><article class="feature-card feature-available"><span aria-hidden="true" class="feature-glyph">iv</span><span class="pill pill-ok">Available</span><h3 class="feature-title">Lightweight Desktop</h3><p class="muted">A minimal desktop environment with low background CPU and memory usage, tuned for older hardware.</p></article></li>
-      <li><article class="feature-card feature-available"><span aria-hidden="true" class="feature-glyph">32</span><span class="pill pill-ok">Available</span><h3 class="feature-title">Sagaris 32-bit x86 Support</h3><p class="muted">Full support for legacy 32-bit machines.</p></article></li>
-      <li><article class="feature-card feature-available"><span aria-hidden="true" class="feature-glyph">x64</span><span class="pill pill-ok">Released</span><h3 class="feature-title">XIPHOS Release</h3><p class="muted">A 64-bit edition for low-end machines that can still benefit from InvictusOS.</p></article></li>
-      <li><article class="feature-card feature-upcoming"><span aria-hidden="true" class="feature-glyph"><svg><use href="#i-dl" xlink:href="#i-dl"/></svg></span><span class="pill pill-upcoming">Upcoming</span><h3 class="feature-title">Graphical Installer for XIPHOS</h3><p class="muted">A graphical installer that makes setting up InvictusOS XIPHOS simple.</p></article></li>
-      <li><article class="feature-card feature-upcoming"><span aria-hidden="true" class="feature-glyph"><svg><use href="#i-gear" xlink:href="#i-gear"/></svg></span><span class="pill pill-upcoming">Upcoming</span><h3 class="feature-title">Settings and Factory Reset</h3><p class="muted">A settings and factory reset menu for InvictusOS XIPHOS.</p></article></li>
-      <li><article class="feature-card feature-upcoming"><span aria-hidden="true" class="feature-glyph"><svg><use href="#i-cpu" xlink:href="#i-cpu"/></svg></span><span class="pill pill-upcoming">Upcoming</span><h3 class="feature-title">Custom Linux Kernel</h3><p class="muted">A custom Linux kernel tuned for older hardware and low memory use.</p></article></li>
+    <ul class="feature-list">
+      <li class="feature-row"><div class="feature-head"><span class="pill pill-ok">Available</span><h3 class="feature-title">Lightweight Desktop</h3></div><p class="feature-text">A minimal desktop environment with low background CPU and memory usage, tuned for older hardware.</p></li>
+      <li class="feature-row"><div class="feature-head"><span class="pill pill-ok">Available</span><h3 class="feature-title">Sagaris 32-bit x86 Support</h3></div><p class="feature-text">Full support for legacy 32-bit machines.</p></li>
+      <li class="feature-row"><div class="feature-head"><span class="pill pill-beta">Beta</span><h3 class="feature-title">XIPHOS Release</h3></div><p class="feature-text">A 64-bit edition for low-end machines that can still benefit from InvictusOS.</p></li>
     </ul>
-    <div class="more-row"><a href="/features" class="btn btn-primary">Explore More Features<svg class="icon-md" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></a></div>
+    <div class="more-row"><a href="/features" class="btn btn-primary">Explore More Features<svg class="icon-sm" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></a></div>
+   </div>
   </section>
-  <!-- ======== FAQ BAND ======== -->
-  <section id="faq" aria-labelledby="faq-h" class="faq-band">
-    <div class="faq-inner">
-      <div><h2 id="faq-h" class="section-title">Have Any Questions?</h2><p class="faq-text">Find answers to questions about installation, compatibility, and more.</p></div>
-      <div class="faq-circle"><span aria-hidden="true" class="faq-ring"></span><span aria-hidden="true" class="faq-ring faq-ring-outer"></span><a href="/faq" class="faq-button">Browse the FAQ<svg class="faq-arrow" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></a></div>
+
+  <!-- ======== EDITIONS (More About the OS) ======== -->
+  <section id="editions" aria-labelledby="ed-h" class="section-wrap">
+    <p class="label">More About the OS</p>
+    <h2 id="ed-h" class="section-title">Editions</h2>
+    <p class="section-lead">We have designed InvictusOS to be as light as possible, with minimal background processes. It just has the essentials to keep it usable, including some other apps that might be useful for our users.</p>
+    <div class="edition-grid">
+        <article class="card edition edition-xiphos">
+          <span class="pill pill-beta">Beta · 64-bit</span>
+          <h3 class="card-title">XIPHOS</h3>
+          <ul class="kv">
+            <li><span class="kv-k">Kernel</span><span class="kv-v">Custom Linux kernel tuned for older hardware and low memory use</span></li>
+            <li><span class="kv-k">Architecture</span><span class="kv-v">64-bit x86 edition for low-end machines</span></li>
+            <li><span class="kv-k">Installer</span><span class="kv-v">Graphical installer that makes setup simple</span></li>
+            <li><span class="kv-k">Settings</span><span class="kv-v">Settings menu with factory reset</span></li>
+            <li><span class="kv-k">Packages</span><span class="kv-v"></span></li>
+            <li><span class="kv-k">Idle Footprint</span><span class="kv-v"></span></li>
+            <li><span class="kv-k">ISO Size</span><span class="kv-v"></span></li>
+          </ul>
+          <a class="btn btn-primary" href="/downloads">Download ISO</a>
+          <div class="hash-row">
+            <code class="hash" id="hash-xiphos" aria-label="XIPHOS SHA-256 checksum"></code>
+            <button type="button" class="btn btn-outline btn-sm" data-copy="hash-xiphos">Copy SHA-256</button>
+          </div>
+          <p class="spec-note">XIPHOS is in beta and not stable yet.</p>
+          <a class="req-link" href="#requirements">Check System Requirements</a>
+        </article>
+        <article class="card edition edition-sagaris">
+          <span class="pill pill-ok">Available · 32-bit x86</span>
+          <h3 class="card-title">Sagaris</h3>
+          <ul class="kv">
+            <li><span class="kv-k">Kernel</span><span class="kv-v">Linux 4.x with a lean configuration tuned for low-memory systems</span></li>
+            <li><span class="kv-k">Architecture</span><span class="kv-v">32-bit x86 builds, legacy-friendly boot options</span></li>
+            <li><span class="kv-k">Desktop</span><span class="kv-v">Lightweight environment with minimal background services</span></li>
+            <li><span class="kv-k">Updates</span><span class="kv-v">Image-based release model with predictable point updates</span></li>
+            <li><span class="kv-k">Packages</span><span class="kv-v"></span></li>
+            <li><span class="kv-k">Idle Footprint</span><span class="kv-v"></span></li>
+            <li><span class="kv-k">ISO Size</span><span class="kv-v">~2.3 GB</span></li>
+          </ul>
+          <a class="btn btn-primary" href="/downloads">Download ISO</a>
+          <div class="hash-row">
+            <code class="hash" id="hash-sagaris" aria-label="Sagaris SHA-256 checksum"></code>
+            <button type="button" class="btn btn-outline btn-sm" data-copy="hash-sagaris">Copy SHA-256</button>
+          </div>
+          <p class="spec-note">Sagaris can still be downloaded.</p>
+          <a class="req-link" href="#requirements">Check System Requirements</a>
+        </article>
+    </div>
+    <details class="verify">
+      <summary>How to verify your ISO SHA-256 checksum</summary>
+      <div class="cmd-list">
+        <code>Windows (PowerShell): Get-FileHash .\InvictusOS.iso -Algorithm SHA256</code>
+        <code>Linux: sha256sum InvictusOS.iso</code>
+        <code>macOS: shasum -a 256 InvictusOS.iso</code>
+      </div>
+    </details>
+  </section>
+
+  <!-- ======== INSTALLATION + FAQ ======== -->
+  <section id="install-faq" aria-label="Installation and FAQ" class="section-wrap">
+    <div class="card stack-card" id="install-help">
+      <h2 class="card-title">Installation</h2>
+      <div class="actions"><a class="btn btn-primary" href="/installation">Installation Guide<svg class="icon-sm" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></a></div>
+    </div>
+    <div class="card stack-card" id="faq">
+      <h2 class="card-title">Have Any Questions?</h2>
+      <p class="card-text">Find answers to questions about installation, compatibility, and more.</p>
+      <div class="actions"><a class="btn btn-outline" href="/faq">Browse the FAQ<svg class="icon-sm" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></a></div>
     </div>
   </section>
-  <!-- ======== HISTORY ======== -->
-  <section id="history" aria-labelledby="hist-h" class="section-wrap">
-    <h2 id="hist-h" class="section-title">From Experiment to Daily Driver</h2>
-    <p class="timeline-tag"><span class="uc">Idea</span> to <span class="uc">execution</span></p>
-    <ol class="timeline">
-      <li class="history-row"><span class="history-bar" aria-hidden="true"></span><h3 class="history-title"><span aria-hidden="true" class="history-dot"></span>Origins</h3><p class="history-text">We, a group of students, started building InvictusOS to try to revive an old laptop. This then turned into a project which we are iterating on.</p></li>
-      <li class="history-row"><span class="history-bar" aria-hidden="true"></span><h3 class="history-title"><span aria-hidden="true" class="history-dot"></span>Continuous Development</h3><p class="history-text">Over time, through trials, errors and testing, the first version focused on speed and compatibility was built.</p></li>
-      <li class="history-row history-last"><span class="history-bar" aria-hidden="true"></span><h3 class="history-title"><span aria-hidden="true" class="history-dot"></span>InvictusOS Sagaris Release</h3><p class="history-text">The current Sagaris release marks the first version of InvictusOS. It brings together all our work into a single build, and this is just the first step for what we have planned.</p></li>
-    </ol>
+
+  <!-- ======== REQUIREMENTS ======== -->
+  <section id="requirements" aria-labelledby="req-h" class="section-wrap">
+    <h2 id="req-h" class="section-title">Runs on Nearly Anything.</h2>
+    <div class="table-wrap">
+      <table class="req-table">
+        <thead><tr><th scope="col">Component</th><th scope="col">Minimum</th><th scope="col" class="col-rec">Recommended</th></tr></thead>
+        <tbody>
+          <tr><td>Architecture</td><td>32-bit x86 (Sagaris) / 64-bit x86 (XIPHOS)</td><td class="col-rec"></td></tr>
+          <tr><td>Processor</td><td>900 MHz Processor (Pentium III / Atom)</td><td class="col-rec">1 GHz Processor</td></tr>
+          <tr><td>Memory</td><td>512 MB RAM</td><td class="col-rec">1 GB RAM</td></tr>
+          <tr><td>Storage</td><td>5 GB Free Disk Space</td><td class="col-rec">15 GB Disk Space</td></tr>
+          <tr><td>Graphics</td><td>No GPU Required</td><td class="col-rec">No GPU Required</td></tr>
+          <tr><td>Display</td><td>640×480 (VGA) Display</td><td class="col-rec">1024×600 Display</td></tr>
+          <tr><td>Boot &amp; Media</td><td></td><td class="col-rec"></td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
+
+  <!-- ======== SCREENSHOTS ======== -->
+  <section id="screenshots" aria-labelledby="shot-h" class="section-wrap">
+    <h2 id="shot-h" class="section-title">Inside the System</h2>
+    <div class="shot-grid">
+      <figure class="shot"></figure>
+      <figure class="shot"></figure>
+      <figure class="shot"></figure>
+    </div>
+  </section>
+
+  <!-- ======== ROADMAP ======== -->
+  <section id="roadmap" aria-label="Feature status and history" class="section-wrap">
+    <div class="roadmap-grid">
+      <div class="roadmap-col">
+        <h2 class="card-title">Feature Status</h2>
+        <article class="card"><span class="pill pill-upcoming">Upcoming</span><h3 class="card-title">Graphical Installer for XIPHOS</h3><p class="card-text">A graphical installer that makes setting up InvictusOS XIPHOS simple.</p></article>
+        <article class="card"><span class="pill pill-upcoming">Upcoming</span><h3 class="card-title">Settings and Factory Reset</h3><p class="card-text">A settings and factory reset menu for InvictusOS XIPHOS.</p></article>
+        <article class="card"><span class="pill pill-upcoming">Upcoming</span><h3 class="card-title">Custom Linux Kernel</h3><p class="card-text">A custom Linux kernel tuned for older hardware and low memory use.</p></article>
+      </div>
+      <div class="roadmap-col">
+        <h2 class="card-title">From Experiment to Daily Driver</h2>
+        <p class="timeline-tag"><span class="uc">Idea</span> to <span class="uc">execution</span></p>
+        <article class="card"><h3 class="card-title">Origins</h3><p class="card-text">We, a group of students, started building InvictusOS to try to revive an old laptop. This then turned into a project which we are iterating on.</p></article>
+        <article class="card"><h3 class="card-title">Continuous Development</h3><p class="card-text">Over time, through trials, errors and testing, the first version focused on speed and compatibility was built.</p></article>
+        <article class="card"><h3 class="card-title">InvictusOS Sagaris Release</h3><p class="card-text">The current Sagaris release marks the first version of InvictusOS. It brings together all our work into a single build, and this is just the first step for what we have planned.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== COMMUNITY ======== -->
+  <section id="community" aria-labelledby="com-h" class="section-wrap">
+    <h2 id="com-h" class="section-title">Join the Community</h2>
+    <p class="section-lead">Stay connected with the project.</p>
+    <div class="actions"><a href="https://github.com/Invictus-Project" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub<span class="sr-only"> (opens in a new tab)</span></a><a href="https://discord.gg/uG72zNaagW" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Discord<span class="sr-only"> (opens in a new tab)</span></a><a href="https://x.com/OsInvictus82350" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Twitter / X<span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.youtube.com/@InvictusOS" target="_blank" rel="noopener noreferrer" class="btn btn-outline">YouTube<span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.instagram.com/invictusos_/?hl=en" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Instagram<span class="sr-only"> (opens in a new tab)</span></a></div>
+  </section>
+
+  <!-- ======== POLICIES ======== -->
+  <section id="policies" aria-labelledby="pol-h" class="section-wrap">
+    <h2 id="pol-h" class="section-title">Legal &amp; Policies</h2>
+    <div class="actions"><a class="btn btn-outline" href="/privacy">Privacy</a><a class="btn btn-outline" href="/terms">Terms</a><a class="btn btn-outline" href="/support">Support</a></div>
+  </section>
+
   <!-- ======== CREATORS ======== -->
-  <section id="creators" aria-labelledby="cre-h" class="team-section">
+  <section id="creators" aria-labelledby="cre-h" class="section-wrap">
     <h2 id="cre-h" class="section-title">The Creators</h2>
-    <p class="team-p">Built by a student team aiming to keep old PCs alive.</p>
-    <ul class="team-ul">
+    <p class="section-lead">Built by a student team aiming to keep old PCs alive.</p>
+    <ul class="team-row">
       <li><a href="https://memphims.neocities.org" rel="noopener noreferrer"><article class="team-card"><span class="avatar-ring"><img src="assets/sayansut.png" width="96" height="96" loading="lazy" decoding="async" alt="Portrait of Sayansut Mohapatra" class="team-img"></span><div class="team-body"><h3 class="team-name">Sayansut Mohapatra</h3><p class="team-role">Lead OS Developer</p></div></article></a></li>
       <li><article class="team-card"><span class="avatar-ring"><img src="assets/shreyans.png" width="96" height="96" loading="lazy" decoding="async" alt="Portrait of Shreyans Das" class="team-img"></span><div class="team-body"><h3 class="team-name">Shreyans Das</h3><p class="team-role">Visual Design</p></div></article></li>
       <li><a href="https://my-project-nine-green.vercel.app/" rel="noopener noreferrer"><article class="team-card"><span class="avatar-ring"><img src="assets/aarush.png" width="96" height="96" loading="lazy" decoding="async" alt="Portrait of Aarush Maharana" class="team-img"></span><div class="team-body"><h3 class="team-name">Aarush Maharana</h3><p class="team-role">OS Development &amp; Testing</p></div></article></a></li>
@@ -259,44 +304,18 @@
       <li><article class="team-card"><span class="avatar-ring"><img src="assets/kmk.png" width="96" height="96" loading="lazy" decoding="async" alt="Portrait of KM Karthikeyan" class="team-img"></span><div class="team-body"><h3 class="team-name">KM Karthikeyan</h3><p class="team-role">Web &amp; Testing</p></div></article></li>
     </ul>
   </section>
-  <!-- ======== COMMUNITY ======== -->
-  <section id="community" aria-labelledby="com-h" class="section-wrap">
-    <h2 id="com-h" class="section-title">Join the Community</h2>
-    <p class="team-p">Stay connected with the project.</p>
-    <ul class="link-list">
-      <li><a href="https://github.com/Invictus-Project" target="_blank" rel="noopener noreferrer" class="link-row">GitHub<span class="sr-only"> (opens in a new tab)</span><svg class="link-row-arrow" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></a></li>
-      <li><a href="https://discord.gg/uG72zNaagW" target="_blank" rel="noopener noreferrer" class="link-row">Discord<span class="sr-only"> (opens in a new tab)</span><svg class="link-row-arrow" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></a></li>
-      <li><a href="https://x.com/OsInvictus82350" target="_blank" rel="noopener noreferrer" class="link-row">Twitter / X<span class="sr-only"> (opens in a new tab)</span><svg class="link-row-arrow" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></a></li>
-      <li><a href="https://www.youtube.com/@InvictusOS" target="_blank" rel="noopener noreferrer" class="link-row">YouTube<span class="sr-only"> (opens in a new tab)</span><svg class="link-row-arrow" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></a></li>
-      <li><a href="https://www.instagram.com/invictusos_/?hl=en" target="_blank" rel="noopener noreferrer" class="link-row">Instagram<span class="sr-only"> (opens in a new tab)</span><svg class="link-row-arrow" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></a></li>
-    </ul>
-  </section>
   </main>
+
   <!-- ======== FOOTER ======== -->
   <footer class="site-footer">
     <div class="footer-inner">
-      <div class="footer-grid">
-        <div><a href="#top" class="brand-link"><img src="assets/logo.svg" alt="" width="38" height="32" class="logo">InvictusOS</a>
-          <p class="footer-blurb">A minimal operating system built to keep old machines alive.</p></div>
-        <nav aria-label="About"><p class="foot-heading">About</p><ul>
-          <li><a href="#about" class="foot-link">About</a></li><li><a href="#features" class="foot-link">Features</a></li><li><a href="#requirements" class="foot-link">Requirements</a></li><li><a href="/download" class="foot-link">Download</a></li><li><a href="#history" class="foot-link">History</a></li></ul></nav>
-        <nav aria-label="Resources"><p class="foot-heading">Resources</p><ul>
-          <li><a href="/installation" class="foot-link">Installation</a></li><li><a href="/faq" class="foot-link">FAQ</a></li></ul></nav>
-        <nav aria-label="Community"><p class="foot-heading">Community</p><ul>
-          <li><a href="https://github.com/Invictus-Project" target="_blank" rel="noopener noreferrer" class="foot-link">GitHub</a></li>
-          <li><a href="https://discord.gg/uG72zNaagW" target="_blank" rel="noopener noreferrer" class="foot-link">Discord</a></li>
-          <li><a href="https://x.com/OsInvictus82350" target="_blank" rel="noopener noreferrer" class="foot-link">Twitter / X</a></li>
-          <li><a href="https://www.youtube.com/@InvictusOS" target="_blank" rel="noopener noreferrer" class="foot-link">YouTube</a></li>
-          <li><a href="https://www.instagram.com/invictusos_/?hl=en" target="_blank" rel="noopener noreferrer" class="foot-link">Instagram</a></li></ul></nav>
-      </div>
-      <div class="footer-bottom">
-        <p>© 2026 InvictusOS - The minimal, lightweight OS</p>
-        <nav aria-label="Legal" class="legal-nav"><a href="/privacy" class="legal-link">Privacy</a><a href="/terms" class="legal-link">Terms</a><a href="/support" class="legal-link">Support</a></nav>
-      </div>
+      <a href="#top" class="brand-link"><img src="assets/logo.svg" alt="" width="38" height="32" class="logo">InvictusOS</a>
+      <p class="footer-blurb">A minimal operating system built to keep old machines alive.</p>
+      <nav aria-label="Footer" class="footer-links"><a href="/downloads" class="foot-link">Download</a><a href="/installation" class="foot-link">Installation</a><a href="/faq" class="foot-link">FAQ</a><a href="https://github.com/Invictus-Project" target="_blank" rel="noopener noreferrer" class="foot-link">GitHub</a><a href="https://discord.gg/uG72zNaagW" target="_blank" rel="noopener noreferrer" class="foot-link">Discord</a><a href="https://x.com/OsInvictus82350" target="_blank" rel="noopener noreferrer" class="foot-link">Twitter / X</a><a href="https://www.youtube.com/@InvictusOS" target="_blank" rel="noopener noreferrer" class="foot-link">YouTube</a><a href="https://www.instagram.com/invictusos_/?hl=en" target="_blank" rel="noopener noreferrer" class="foot-link">Instagram</a><a href="/privacy" class="foot-link">Privacy</a><a href="/terms" class="foot-link">Terms</a><a href="/support" class="foot-link">Support</a></nav>
+      <div class="footer-bottom"><p>© 2026 InvictusOS - The minimal, lightweight OS</p></div>
     </div>
     <p aria-hidden="true" class="footer-wordmark">InvictusOS</p>
   </footer>
-  <!-- ======== BACK-TO-TOP BUTTON ======== -->
   <button id="top-btn" type="button" aria-label="Back to top" class="totop"><svg viewBox="0 0 56 56" class="totop-ring" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="none" stroke-width="2" class="ring-bg"/><circle id="top-ring" cx="28" cy="28" r="22" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="138.2" class="ring-fg"/></svg><svg class="totop-arrow" aria-hidden="true"><use href="#i-ar" xlink:href="#i-ar"/></svg></button>
 
 <script>
@@ -318,93 +337,41 @@
   if (!document.querySelectorAll || !window.addEventListener) return;
 
   var $ = function (id) { return document.getElementById(id); };
-  var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
   var has = function (el, c) { return (" " + el.className + " ").indexOf(" " + c + " ") > -1; };
   var add = function (el, c) { if (!has(el, c)) el.className += (el.className ? " " : "") + c; };
   var remove = function (el, c) { el.className = (" " + el.className + " ").replace(" " + c + " ", " ").replace(/^\s+|\s+$/g, ""); };
-  var toArray = function (list) { var a = [], i; for (i = 0; i < list.length; i++) a.push(list[i]); return a; };
+  var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
   var raf = window.requestAnimationFrame || window.webkitRequestAnimationFrame || window.mozRequestAnimationFrame || function (f) { return setTimeout(f, 16); };
 
-  var requirements = $("requirements");
-  var topButton = $("top-btn");
-  var topRing = $("top-ring");
-  var menu = $("mnav");
-  var burger = $("burger");
-  var ticking = false;
-  var topShown = false;
-  var lastY = -1;
-  var reduced = !!(window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches);
-  var canAnimate = !reduced && !!(window.CSS && CSS.supports && CSS.supports("--a", "0"));
-
-  // ---- scroll effect: requirement ticks draw in one after another (only where the browser can do it) ----
-  // each list is looked up once here, never again while scrolling
-  var lists = [];
-  (function () {
-    var uls = requirements.querySelectorAll("ul"), k, i, rows;
-    for (k = 0; k < uls.length; k++) {
-      rows = toArray(uls[k].querySelectorAll(".rq"));
-      if (canAnimate) for (i = 0; i < rows.length; i++) rows[i].style.setProperty("--d", (i * 170 + k * 90) + "ms");
-      lists.push({ el: uls[k], rows: rows, on: false });
-    }
-    if (canAnimate) add(requirements, "arm");
-  })();
-
+  // ---- back-to-top button with a progress ring ----
+  var topButton = $("top-btn"), topRing = $("top-ring"), ticking = false, shown = false, lastY = -1;
   function update() {
     var vh = window.innerHeight || d.clientHeight;
     var y = window.pageYOffset || d.scrollTop || 0;
-    var i, j, list, seen;
-
-    // back-to-top button with a progress ring (only touched when something changed)
-    if (y !== lastY) {
-      lastY = y;
-      var max = d.scrollHeight - vh;
-      var show = y > vh * 0.8;
-      if (show !== topShown) {
-        topShown = show;
-        if (show) add(topButton, "show"); else remove(topButton, "show");
-      }
-      topRing.setAttribute("stroke-dashoffset", (138.2 * (1 - (max > 0 ? clamp(y / max) : 0))).toFixed(1));
-    }
-    if (!canAnimate) return;
-
-    for (i = 0; i < lists.length; i++) {
-      list = lists[i];
-      seen = list.el.getBoundingClientRect().top < vh * 0.82;
-      if (seen === list.on) continue;
-      list.on = seen;
-      for (j = 0; j < list.rows.length; j++) { if (seen) add(list.rows[j], "on"); else remove(list.rows[j], "on"); }
-    }
+    if (y === lastY) return;
+    lastY = y;
+    var max = d.scrollHeight - vh, show = y > vh * 0.8;
+    if (show !== shown) { shown = show; if (show) add(topButton, "show"); else remove(topButton, "show"); }
+    topRing.setAttribute("stroke-dashoffset", (138.2 * (1 - (max > 0 ? clamp(y / max) : 0))).toFixed(1));
   }
-
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    raf(function () { ticking = false; update(); });
-  }
+  function onScroll() { if (ticking) return; ticking = true; raf(function () { ticking = false; update(); }); }
   window.addEventListener("scroll", onScroll, false);
   window.addEventListener("resize", onScroll, false);
   topButton.addEventListener("click", function () { window.scrollTo(0, 0); }, false);
 
   // ---- phone menu ----
+  var menu = $("mnav"), burger = $("burger");
   function menuOpen() { return !menu.hasAttribute("hidden"); }
   function setMenu(open) {
     if (open) menu.removeAttribute("hidden"); else menu.setAttribute("hidden", "");
     burger.setAttribute("aria-expanded", open ? "true" : "false");
     burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   }
-  function outsideMenu(e) { return menuOpen() && !menu.contains(e.target) && !burger.contains(e.target); }
-  function insideLink(node) {
-    while (node && node !== menu) { if (node.tagName === "A") return true; node = node.parentNode; }
-    return false;
-  }
-
+  function insideLink(node) { while (node && node !== menu) { if (node.tagName === "A") return true; node = node.parentNode; } return false; }
   burger.addEventListener("click", function () { setMenu(!menuOpen()); }, false);
   menu.addEventListener("click", function (e) { if (insideLink(e.target)) setMenu(false); }, false);
-  document.addEventListener("click", function (e) { if (outsideMenu(e)) setMenu(false); }, false);
-  document.addEventListener("focusin", function (e) { if (outsideMenu(e)) setMenu(false); }, false);
-  document.addEventListener("keydown", function (e) {
-    if ((e.key === "Escape" || e.key === "Esc" || e.keyCode === 27) && menuOpen()) { setMenu(false); burger.focus(); }
-  }, false);
+  document.addEventListener("click", function (e) { if (menuOpen() && !menu.contains(e.target) && !burger.contains(e.target)) setMenu(false); }, false);
+  document.addEventListener("keydown", function (e) { if ((e.key === "Escape" || e.key === "Esc" || e.keyCode === 27) && menuOpen()) { setMenu(false); burger.focus(); } }, false);
   window.addEventListener("resize", function () { if ((window.innerWidth || d.clientWidth) >= 960) setMenu(false); }, false);
 
   // ---- keyboard: in-page links and the skip link move focus to their target ----
@@ -414,6 +381,26 @@
     if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
     try { target.focus({ preventScroll: true }); } catch (e) { target.focus(); }
   }, false);
+
+  // ---- copy the SHA-256 checksum ----
+  var btns = document.querySelectorAll("[data-copy]"), i;
+  function wire(btn) {
+    btn.addEventListener("click", function () {
+      var target = $(btn.getAttribute("data-copy"));
+      if (!target) return;
+      var t = target.textContent.replace(/^\s+|\s+$/g, "");
+      if (!t) return;
+      var prev = btn.textContent;
+      function done(ok) { btn.textContent = ok ? "Copied" : "Select & copy"; setTimeout(function () { btn.textContent = prev; }, 1400); }
+      function legacy() {
+        var ok = false;
+        try { var r = document.createRange(); r.selectNodeContents(target); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); ok = document.execCommand("copy"); } catch (e) {}
+        done(ok);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { done(true); }, legacy); else legacy();
+    }, false);
+  }
+  for (i = 0; i < btns.length; i++) wire(btns[i]);
 
   update();
 })();
